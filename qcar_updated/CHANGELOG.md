@@ -1,5 +1,123 @@
 # Changelog
 
+## 2026-09-07 - THROTTLE_GAIN/REVERSE_GAIN doubled as an UNVALIDATED marker - hardware day 1
+
+First hardware session testing the 2026-09-02 sim-only batch (see checklist entry below). Before
+starting the checklist itself, re-ran the forward/reverse throttle calibration
+(`check_stop_latency.py`) to confirm the 2026-08-17/09-01 gains still held, since it had been a
+while and friction/battery are both known to drift session to session (see `THROTTLE_GAIN`'s own
+comment history in `qcar_onboard/qcar_bridge.py`).
+
+They didn't hold. First forward run (1m @ 0.4 m/s) showed a ~5s dead stall then a ~0.24 m/s
+cruise - the same stall signature already flagged as unresolved in the
+`qcar_reverse_gain_asymmetry_investigation` project memory. Wheels turned out to be dirty; cleaning
+them removed the stall on every run after. But even with the stall gone, both directions still
+showed a stable, repeatable undershoot well past the ~5% error the gains were validated to:
+
+| | commanded | 1m cruise (ratio) | 3m cruise (ratio) |
+|---|---|---|---|
+| Forward | 0.4 m/s | ~0.20 m/s (0.457x) | ~0.21 m/s (0.527x) |
+| Reverse | -0.4 m/s | ~-0.26 m/s (0.602x) | ~-0.30 m/s (0.737x) |
+
+All four runs were clean (no stall, stable cruise once ramped) - this is a real, repeatable
+shortfall, not noise. Forward undershoots more than reverse, same direction of asymmetry as
+09-01's tuning but larger. Leading hypothesis: today's battery is weaker than the one the 08-17/
+09-01 fits were done on (duty is a fraction of battery voltage - documented in `REVERSE_GAIN`'s own
+comment). **This was NOT confirmed** - no voltage reading was taken (`qcar_bridge.py` only prints a
+warning below 10.5V, and none printed, which doesn't rule out a moderate drop above that
+threshold). User is asking the lab instructor before doing a real re-fit.
+
+**Action taken:** `THROTTLE_GAIN: 0.070 -> 0.140`, `REVERSE_GAIN: 0.04 -> 0.08` (both simply
+doubled) in `qcar_onboard/qcar_bridge.py`, explicitly as a same-day stopgap to get the calibration
+ratio back near 1.0x for today's testing - **marked in the code as unvalidated, not a real
+recalibration.** Doubling both by the same factor does not preserve whatever forward/reverse match
+09-01's tuning achieved (today's undershoot ratios weren't equal between directions either).
+**Revert:** `THROTTLE_GAIN: 0.140 -> 0.070`, `REVERSE_GAIN: 0.08 -> 0.04` if a fresh/charged
+battery next session shows the old gains were fine all along and this now overshoots. Otherwise,
+re-fit both independently with `check_stop_latency.py` once battery state is actually known.
+
+**UPDATE, same session - reverted, doubling was wrong:** tested `THROTTLE_GAIN=0.140` live (3m
+@ 0.4 m/s) before touching reverse. Result: a **stable, sustained ~0.72-0.75 m/s cruise (ratio
+~1.8x)**, not the ~1.0x a clean doubling should have produced - duty only rose 1.41x
+(0.068 -> 0.096, deadband unchanged) but speed rose ~3.4x. Stop latency/distance also got much
+worse (0.671s / 0.23m extra vs 0.322s / 0.036m at the old gain) - a real safety-relevant
+regression, not just an accuracy one. This confirms a real nonlinearity/stick-slip transition in
+this duty range (matches the existing "0.2 m/s - right at the stiction edge, unreliable" note
+further up this file) - a flat multiplier is the wrong tool here. **Reverted `THROTTLE_GAIN` and
+`REVERSE_GAIN` back to `0.070`/`0.04` immediately, before ever live-testing reverse at 0.08.**
+
+Re-tested BOTH directions at the original, reverted gains (3m runs, fresh bridge restart each
+time):
+- **Reverse first** (`REVERSE_GAIN=0.04`, unchanged): `-0.318 m/s` measured vs `-0.4` commanded
+  (ratio 0.794x) - consistent with the two earlier 09-07 reverse runs (0.602x @1m, 0.737x @3m,
+  all post-wheel-cleaning) - **a real, repeatable undershoot specific to reverse**, not resolved
+  by wheel cleaning or more runs.
+- **Forward** (`THROTTLE_GAIN=0.070`, unchanged): `0.389 m/s` measured vs `0.4` commanded (ratio
+  0.973x, ~3% off) - **back in the originally-validated range**, stop distance/latency normal
+  (0.498s / 0.098m). The earlier severe forward undershoot (0.457x-0.527x) was very likely the
+  dirty-wheel stall effect plus a cold-start warm-up factor, both since resolved - not a real
+  `THROTTLE_GAIN` problem.
+
+**Conclusion: `THROTTLE_GAIN=0.070` needs no change - keep as-is.** `REVERSE_GAIN=0.04` shows a
+real, repeatable ~0.6-0.8x undershoot even after wheel cleaning; if this needs correcting, do a
+proper multi-point `check_stop_latency.py` sweep (like the original 09-01 REVERSE_GAIN fit above)
+rather than a flat multiplier, given what the forward doubling just showed about nonlinearity in
+this system.
+
+**UPDATE, same session - `REVERSE_GAIN` re-fit, `0.04 -> 0.056`:** did the proper sweep. First
+tried `REVERSE_GAIN=0.070` (matching `THROTTLE_GAIN`, testing whether today's fwd/rev asymmetry
+even still exists) - it doesn't hold: `-0.469 m/s` @ 3m (ratio 1.172x, overshoot), stop
+latency/distance worse too (0.653s/0.165m extra vs ~0.5s/0.09m baseline). That gave two real data
+points to interpolate between instead of guessing a third blind:
+  - `GAIN=0.04`  -> duty 0.071 -> ratio 0.794 (undershoot)
+  - `GAIN=0.070` -> duty 0.083 -> ratio 1.172 (overshoot)
+
+Linear interpolation for ratio=1.0 -> `GAIN~=0.056`. Tested live: `-0.388 m/s` @ 3m (ratio
+0.971x, ~3% off, matching forward's own 0.973x), stop latency/distance normal (0.494s/0.11m).
+**`REVERSE_GAIN: 0.04 -> 0.056` kept as the new value** (in `qcar_onboard/qcar_bridge.py`, synced
+to the QCar and live-restarted). Final state after this whole session: `THROTTLE_GAIN=0.070`
+(unchanged, re-confirmed twice more: 1.017x and 0.973x ratio across separate 3m runs),
+`REVERSE_GAIN=0.056` (changed, validated). **Revert:** `REVERSE_GAIN: 0.056 -> 0.04` if this
+stops holding up (e.g. after a battery swap - the whole fit is battery-voltage-dependent, same
+caveat as every other gain in this file).
+
+**UPDATE, same session - confirmed `0.056` over a rounder `0.06`:** tried `REVERSE_GAIN=0.06` (a
+cleaner number close to the fitted 0.056) to see if it held equally well - it didn't: `-0.450 m/s`
+@ 3m (ratio 1.125x, overshoot). A tiny +0.004 gain bump (0.056 -> 0.06, +7%) swung the ratio from
+0.971x to 1.125x (+15 points) - confirms `REVERSE_DEADBAND` gives this `GAIN` outsized leverage,
+as already noted in its own comment history. Reverted back to `0.056`, synced and live-restarted
+on the QCar.
+
+**UPDATE, same session - all of the above invalidated by battery sag, root cause found:** tried
+`REVERSE_GAIN=0.058` next (splitting toward 0.06) - before its result came back, a routine forward
+retest (unchanged `THROTTLE_GAIN=0.070`) unexpectedly gave `0.868x` (a clear undershoot at a gain
+that had just tested clean twice). That pointed at battery sag from the whole session's repeated
+driving, not a code or friction issue - **battery was swapped fresh.**
+
+Re-tested from scratch on the fresh battery:
+- Forward @ `0.070`: `0.962x` - barely moved from its pre-swap values (0.973x/1.017x). **Forward
+  is robust to battery state.**
+- Reverse @ `0.058` (the value already loaded pre-swap): `-0.319 m/s` (ratio `0.797x`) - a huge
+  swing from what this value predicted pre-swap (~1.0x). **Reverse is highly battery-sensitive.**
+  This meant the entire pre-swap reverse sweep (`0.04`/`0.070`/`0.056`/`0.06` above) was fit
+  against a decaying battery and doesn't transfer to a fresh one.
+- Retried `REVERSE_GAIN=0.070` (matching `THROTTLE_GAIN`) under the fresh battery instead of
+  continuing a separate sweep - the identical pre-swap test at `0.070` had overshot (`1.172x`) on
+  the old battery. Fresh-battery result: `-0.379 m/s` (ratio `0.948x`), paired with a same-battery
+  forward retest at `0.070` giving `1.027x` - both within ~5% of commanded.
+
+**Final conclusion: with a fresh/healthy battery, forward and reverse need the SAME gain
+(`0.070`) - the entire asymmetric-gain history, both the original 09-01 fit and everything tried
+earlier in this session, was compensating for a battery-state artifact, not a real, stable
+mechanical difference between directions.** `REVERSE_GAIN` ends this session at `0.070` (changed
+from the original `0.04`), `THROTTLE_GAIN` unchanged at `0.070`. `REVERSE_DEADBAND` (`0.055`,
+still different from `THROTTLE_DEADBAND`'s `0.04`) was left untouched - not challenged by this
+investigation, still paired with `0.070` in the validated result above. **Revert:** `REVERSE_GAIN:
+0.070 -> 0.04` only if a future low-battery session needs the old compensation back - but per this
+finding, checking/charging the battery first is the better fix than re-deriving a separate gain.
+**For any future gain drift on this car: check battery state before re-tuning** - that step being
+skipped is what cost most of today's reverse-calibration time.
+
 ## 2026-09-02 - HARDWARE VALIDATION PENDING: checklist of everything from today, sim-only so far
 
 Everything below was made and validated in **simulation only** today. None of it has run on the

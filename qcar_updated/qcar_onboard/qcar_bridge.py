@@ -201,6 +201,18 @@ THROTTLE_DEADBAND = 0.04
 # (~0.40-0.44 m/s vs ~0.30-0.31 m/s). Small increase here alongside a REVERSE_GAIN reduction to
 # bring the two closer together, at the user's request - not a full recalibration, a deliberate
 # small symmetric nudge.
+# 2026-09-07 MARKER, NOT VALIDATED, TRIED AND REVERTED SAME SESSION: re-ran
+# check_stop_latency.py at 0.4 m/s (1m and 3m, wheels cleaned first - an earlier dirty-wheel run
+# showed a ~5s stall not seen again after cleaning). Both distances gave a stable, repeatable
+# cruise well under commanded: ~0.20 m/s @1m (ratio 0.457x), ~0.21 m/s @3m (ratio 0.527x) - not
+# the ~5% error this value was validated to on 2026-08-17/09-01. Doubled to 0.140 as a same-day
+# stopgap, expecting roughly a 2x speed increase - instead measured a STABLE, sustained
+# ~0.72-0.75 m/s cruise (ratio ~1.8x) with stop distance/latency both far worse too (0.671s /
+# 0.23m extra vs 0.322s / 0.036m at the old gain). Duty only went up 1.41x (deadband unchanged)
+# but speed went up ~3.4x - a real nonlinearity/stick-slip transition in this duty range, not a
+# proportional response a flat multiplier can safely correct. Reverted back to 0.070 same session
+# pending a real re-fit (and the pending battery-voltage question, still unconfirmed - see the
+# reverted 0.140 note preserved in git history for the full undershoot data if re-attempting this).
 THROTTLE_GAIN = 0.070
 
 # 2026-09-01: reverse silently reused THROTTLE_DEADBAND/THROTTLE_GAIN above (both
@@ -249,7 +261,42 @@ REVERSE_DEADBAND = 0.055
 # fit is battery-voltage-dependent same as THROTTLE_GAIN's own history. Deliberate iterative
 # nudges, not a full re-fit each time - re-test with drive_and_log.py (confirm clear space
 # first) after any further change, or after a battery swap, before trusting this value.
-REVERSE_GAIN = 0.04
+# 2026-09-07: same-day re-fit, incremental this time (see forward's doubling attempt above for
+# why not a flat multiplier - REVERSE_DEADBAND already dominates duty here so GAIN has outsized
+# leverage, same risk profile). Baseline 0.04 measured 0.602x/0.737x/0.794x (ratio) across three
+# clean -0.4 m/s runs (1m, 3m, 3m) - real, repeatable undershoot. Sweeping up in small steps from
+# here, live-tested with check_stop_latency.py at 3m each step - see below for the trail.
+# Tried 0.070 (= THROTTLE_GAIN) on the hypothesis that today's fwd/rev asymmetry that motivated
+# separate deadband/gain values on 09-01 may not hold today - it doesn't: measured -0.469 m/s
+# (ratio 1.172x, overshoot) at 3m, with stop latency/distance worse too (0.653s/0.165m extra vs
+# ~0.5s/0.09m baseline). Two real data points now (duty = REVERSE_DEADBAND + GAIN*|speed|):
+#   GAIN=0.04  -> duty=0.071 -> ratio 0.794 (undershoot)
+#   GAIN=0.070 -> duty=0.083 -> ratio 1.172 (overshoot)
+# Linear interpolation between these two for ratio=1.0 -> GAIN~=0.056. Tested: -0.388 m/s @ 3m
+# (ratio 0.971x, ~3% off, matching forward's own 0.973x/1.017x) - a good fit. Tried 0.06 (a
+# cleaner round number close to 0.056) to see if it held equally well - it didn't: -0.450 m/s
+# (ratio 1.125x, overshoot). A tiny +0.004 gain bump swung the ratio from 0.971x to 1.125x -
+# confirms REVERSE_DEADBAND's outsized leverage on this GAIN noted above; don't round this one.
+# Reverted to 0.056, then tried 0.058 (splitting the gap toward 0.06's known overshoot) - before
+# a result came back, forward itself was re-tested and unexpectedly showed a bad 0.868x ratio at
+# the UNCHANGED 0.070 gain, pointing at battery sag from the whole session's repeated driving.
+# Battery was swapped fresh. Forward re-tested at 0.070 post-swap: 0.962x - barely moved, forward
+# is robust to the battery state. Reverse re-tested at this same 0.058 post-swap: -0.319 m/s
+# (ratio 0.797x) - a BIG swing from whatever this value would have given on the old battery
+# (interpolation predicted ~1.0x for this range) - reverse is highly battery-sensitive, unlike
+# forward. The entire pre-swap reverse sweep (0.04/0.070/0.056/0.06 above) doesn't transfer to a
+# fresh battery. Retried 0.070 (= THROTTLE_GAIN) under the fresh battery instead of continuing a
+# separate sweep - the pre-swap test at 0.070 overshot (1.172x), but that was on the old, decaying
+# battery. Fresh-battery result: -0.379 m/s (ratio 0.948x), paired with a same-battery forward
+# retest at 0.070 giving 1.027x - both within ~5% of commanded, genuinely symmetric. **CONCLUSION:
+# with a fresh/healthy battery, forward and reverse need the SAME gain (0.070) - the whole
+# asymmetric-gain history above (REVERSE_DEADBAND/REVERSE_GAIN separately fitted from
+# THROTTLE_DEADBAND/THROTTLE_GAIN on 09-01, and every value tried earlier in this 09-07 session)
+# was compensating for a battery-state artifact, not a real, stable mechanical difference between
+# directions.** Kept at 0.070. If a future session sees reverse undershoot/overshoot again, check
+# battery state FIRST (this whole investigation started because it wasn't checked) before
+# re-deriving a separate REVERSE_GAIN.
+REVERSE_GAIN = 0.070
 
 # Precautions from documents/user_manual_system_hardware.pdf and
 # documents/user_manual_power.pdf that this file previously read the underlying HAL buffers for
