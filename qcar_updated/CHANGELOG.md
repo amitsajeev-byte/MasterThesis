@@ -1,5 +1,164 @@
 # Changelog
 
+## 2026-09-07 - THROTTLE_GAIN raised to 0.085 after a real, unexplained forward slowdown -
+## finding: today's calibration has more run-to-run noise than a static gain can track
+
+After the goals above, user reconnected the QCar mid-session, having already noticed forward
+feeling weaker even before reconnecting. Post-reconnect, forward calibration at the
+session-settled `THROTTLE_GAIN=0.070` regressed hard and did NOT recover:
+
+- Two explanations were ruled out directly: a fresh battery swap (already done earlier this
+  session) did not fix it, and several forward/reverse "warm-up" drive cycles did not trend it
+  back toward baseline either - both argue against battery or cold-start transient causes.
+- The regression was also asymmetric - forward dropped much harder than reverse, which inverts
+  the earlier same-day finding that reverse was the battery-sensitive direction. Root cause was
+  never identified (a physical check of wheels/connectors was recommended but not completed).
+
+**Gain raised incrementally as a practical workaround**: `0.070 -> 0.085 -> 0.10`, each step
+live-tested with `check_stop_latency.py` (1m @ 0.4 m/s): 0.070 clustered 0.58-0.65x, 0.085 gave
+0.770x, 0.10 gave 0.921x then, on an immediate re-test with NO gain change, 1.165x (overshoot).
+
+**Bigger finding: forward's ratio ranged 0.582x-1.165x across clean, non-collision runs today at
+fixed gains** - real, intermittent traction variability bigger than what a static
+`THROTTLE_GAIN` value can correct for. A 4m reverse test that looked like a bad stall
+(`ratio=0.611x`, ~5-6s of zero motion mid-run) turned out to be a real collision with an
+obstacle the confirmed-clear space check missed, not a traction/stall-guard issue - the
+pre-collision cruise segment of that same run was actually close to/above the -0.4 m/s target,
+supporting that the underlying gain fit is closer to correct than the single-run ratios suggest.
+
+**Settled on `THROTTLE_GAIN=0.085`** (between the 0.070 baseline and the 0.10 that overshot) as a
+reasonable middle value given the noise floor - explicitly not claimed to be a precisely fitted
+value. `REVERSE_GAIN` left unchanged at `0.070` (also showed a wide 0.611x-0.890x spread across
+clean runs today, same noise-floor story, not separately re-tuned). **Revert:**
+`THROTTLE_GAIN: 0.085 -> 0.070` if this doesn't hold up next session - but note that a static gain
+value may not fully resolve what looks like a real, intermittent physical traction issue; the
+recommended physical check (wheels/connectors) from earlier in this investigation is still
+outstanding and worth doing before further gain-chasing.
+
+**UPDATE, same session - reverted to 0.070, the original baseline:** one more forward/reverse
+pair at 0.085 gave 1.045x/0.851x (forward looked good, reverse still on the low side of today's
+spread) - but consistent with the noise-floor finding above, a single good reading isn't being
+treated as vindication of 0.085 either. At the user's decision, `THROTTLE_GAIN` reverted
+`0.085 -> 0.070` (the original validated value), synced and live on the QCar. Final state this
+session: `THROTTLE_GAIN=0.070`, `REVERSE_GAIN=0.070` - both back to where they stood before this
+entire post-reconnect detour. The underlying variability finding stands regardless of gain value
+and is the more important takeaway to carry into the next session.
+
+## 2026-09-07 - First goals on the freshly-scanned map: one rough, one clean curved goal
+
+Re-scanned the test area with Cartographer SLAM and saved the new map (see the map-swap entry
+below), then ran two goals against it to check the new map didn't itself introduce problems.
+
+**Goal 1 - did not go well.** Active `/cmd_vel` commanding spanned ~95.6s (epoch
+`1788784075.9`-`1788784171.6`) for what should be a short drive - consistent with the same
+`STALL`/`Failed to make progress` pattern chased earlier today, though this run wasn't captured
+with `/behavior_tree_log` so the exact recovery sequence isn't broken down. Raw `/cmd_vel` and
+`/odom` data archived at `scratchpad/goal1_cmd_vel.csv` / `scratchpad/goal1_odom.csv`
+(session-local, not committed) for later analysis if needed.
+
+**Goal 2 - clean, curved, worked perfectly.** Goal accepted `1788784376.840`, `Reached the
+goal!` `1788784398.710` (21.87s), driving to Position(1.891, -1.775) with a -90&deg; heading
+change - `SmacPlannerHybrid` path: 39 points, 0 cusps. Zero `STALL` triggers, zero recoveries.
+- Distance traveled (odom, integrated): **3.185m** vs. 2.286m straight-line displacement (ratio
+  1.39x - a real curve, unlike goal 1's straight runs).
+- Linear velocity holds the 0.30 m/s cap for nearly the entire run; angular velocity swings up to
+  ~-0.58 rad/s during the turn (t&approx;6-14s) then settles as it aligns with the final heading.
+- Peak encoder speed 0.276 m/s, mean speed while moving 0.145 m/s (lower than goal-1-style
+  straight runs since more of the commanded velocity budget goes into the turn).
+- **Given goal (map frame)**: Position(1.891, -1.775), yaw -1.5708 rad (-90.0&deg;).
+- **Final pose (AMCL, map frame)**: Position(1.905, -1.646), yaw -1.420 rad (-81.4&deg;).
+- **Goal error margin**: position **0.129m** (dx=0.014, dy=0.128 - almost entirely a y-axis
+  undershoot), yaw **0.150 rad / 8.6&deg;**. Position error sits right at the configured
+  `xy_goal_tolerance` (0.12m) - closer than goal 1 from earlier today (~0.214m) but still not
+  comfortably inside it; yaw error is well inside `yaw_goal_tolerance` (0.3 rad).
+
+**Artifact**: velocity-vs-time chart (commanded `/cmd_vel` vs. actual `/odom`, hover tooltips,
+"Reached the goal!" marker) for goal 2:
+https://claude.ai/code/artifact/396727a6-fb2d-46bf-9721-e08f0847fc4e - built from
+`scratchpad/g2_cmdvel.csv` / `scratchpad/g2_actualv.csv` (session-local; the artifact is the
+durable copy). Companion goal-1 straight-run chart from earlier today:
+https://claude.ai/code/artifact/3d2a2592-3b51-48cc-9c11-15315c34a832
+
+## 2026-09-07 - New hardware map scanned and swapped in as the default (`qcar_map_hardware.*`)
+
+Re-ran Cartographer SLAM (`qcar_slam.launch.py`) and captured a fresh map of the test area.
+Saved via `map_saver_cli` to `maps/qcar_map_hardware_20260907.pgm/.yaml` (154x96 @ 0.05m/px)
+without touching the existing map first, per explicit instruction not to overwrite.
+
+Confirmed the previous active map (`maps/qcar_map_hardware.pgm/.yaml`, dated 2026-09-01) was
+already byte-identical to its own existing dated backup (`qcar_map_hardware_20260901.pgm`) before
+touching anything - so it was safe to promote the new scan. Copied
+`qcar_map_hardware_20260907.pgm` -> `qcar_map_hardware.pgm` and rewrote the `.yaml`'s `image:`
+field to point at the plain (undated) filename, so `qcar_nav2.launch.py launch_sim:=false` now
+loads today's map by default with no launch-arg changes needed - matches this package's existing
+`map_override` mechanism being reserved for one-off comparisons, not the default pick.
+
+**Revert:** copy `qcar_map_hardware_20260901.pgm/.yaml` back over `qcar_map_hardware.pgm/.yaml`
+(fixing the `.yaml`'s `image:` field back to `qcar_map_hardware.pgm`) to restore the previous map
+as default. All prior dated map snapshots in `maps/` are untouched.
+
+## 2026-09-07 - Clean 2m goal fully instrumented: velocity trace, distance, timing, goal-error data
+
+Ran the same 2m straight-line goal repeatedly on hardware today - most attempts hit the
+`Failed to make progress`/`STALL` pattern documented in the entry below, but one specific run
+(goal accepted at epoch `1788779882.264`, `Reached the goal!` at `1788779890.735`) was fully
+clean: zero `STALL` guard triggers, zero recoveries, single pass. Captured full instrumentation
+for it as a reference "good run" baseline:
+
+- **Planner**: `SmacPlannerHybrid`, smoothed path 29 points, 0 cusps.
+- **Duration**: 8.471s (controller-server timestamps) / 8.429s (odom-derived).
+- **Distance**: 1.874m actual path length traveled (odom, integrated) vs. 1.871m straight-line
+  displacement - confirms a genuinely direct, un-wasted path.
+- **Speed**: ramps to the full `desired_linear_vel` cap (0.30 m/s) within 0.3s, holds a steady
+  cruise for ~5.4s, decelerates smoothly over the final ~3s, settles to true zero (both commanded
+  `/cmd_vel` and encoder-derived `/odom` velocity) by ~8.6-8.8s - about 0.15-0.3s after the
+  `Reached the goal!` log line itself, i.e. the controller declares success slightly before the
+  vehicle has fully stopped, not after.
+- **Goal accuracy**: final AMCL pose settled at `(1.765, -0.013)` vs. the commanded
+  `(1.978, 0.003)` target - **~0.214m short**, outside the configured `xy_goal_tolerance` of
+  0.12m despite the controller reporting success. Not investigated further this session - flagged
+  as a real discrepancy between "controller says reached" and AMCL's own later-settled belief,
+  worth checking if it recurs.
+
+**Artifact**: published a velocity-vs-time chart (commanded `/cmd_vel` vs. actual `/odom`
+encoder speed, with hover tooltips and a "Reached the goal!" marker) for this run:
+https://claude.ai/code/artifact/3d2a2592-3b51-48cc-9c11-15315c34a832 - built from the raw CSV
+logs in `scratchpad/chart_cmdvel2.csv` / `scratchpad/chart_actualv2.csv` (session-local, not
+committed - the artifact itself is the durable copy of this data).
+
+**Note on methodology**: earlier in this same debugging pass, a `/behavior_tree_log` capture
+spanning multiple goal attempts was initially mis-attributed to a single goal, producing a
+confusing multi-stall analysis - the user caught this and gave the exact epoch timestamps for the
+one goal they actually meant. Lesson: when tracing a specific run from a continuous multi-goal
+log capture, always confirm the exact goal-accepted/goal-reached timestamps before analyzing,
+rather than assuming the most recent BT cycle in the file is the one being asked about.
+
+## 2026-09-07 - STALL guard message now timestamped; likely root cause found for today's stalls
+
+While reviewing raw `qcar_bridge.py` console output during hardware day 1, found the `STALL`
+safety-cutoff message (`STALL_THROTTLE_THRESHOLD=0.045`, `STALL_ENCODER_EPS=20 counts/cycle`,
+`STALL_TIMEOUT=3.0s` - cuts throttle after 3s of commanded duty above the threshold with no real
+encoder motion, protecting the motor per `user_manual_system_hardware.pdf`'s stalled-motor
+caution) firing repeatedly, with commanded duties of `0.05`-`0.08` (both signs) - exactly the
+range `BackUp`'s `backup_speed=0.05` and low MPPI cruise speeds map to via
+`duty = deadband + gain*speed`, and right at/below the vehicle's documented static-friction floor
+(~0.25-0.3 m/s real speed, this package's own README calls it "a hard physical limit, not a
+tuning gap").
+
+**This is likely the primary root cause of today's `Failed to make progress` errors and `BackUp`
+recovery timeouts** (`Exceeded time allowance before reaching the DriveOnHeading goal`) traced
+earlier in today's Nav2 hardware runs: MPPI or `BackUp` commands a duty in this dead zone, the
+wheels don't move, the stall guard correctly cuts throttle every 3s, repeating - which Nav2 reads
+as "not making progress." Not yet fixed or further investigated (e.g. raising `backup_speed`
+above the friction floor, or making MPPI avoid this duty range) - flagged here for follow-up.
+
+**Change made:** the `STALL` print in `qcar_onboard/qcar_bridge.py` (~line 572) now prefixes a
+timestamp (`[HH:MM:SS.mmm | epoch <raw>]`) using the QCar's own `time.time()` - the same clock
+`qcar_clock_offset` corrects for - so a `STALL` line can be cross-referenced against the dev PC's
+Nav2 launch log (which prints raw epoch seconds) by applying that offset. Previously the message
+had no timestamp at all, making it impossible to correlate against Nav2 log events. Synced to the
+QCar and live.
+
 ## 2026-09-07 - THROTTLE_GAIN/REVERSE_GAIN doubled as an UNVALIDATED marker - hardware day 1
 
 First hardware session testing the 2026-09-02 sim-only batch (see checklist entry below). Before
@@ -209,8 +368,16 @@ if item 5 gets reverted.**
   `qcar_updated`).
 
 ### 7. Hardware steering rate limiter - `qcar_onboard/qcar_bridge.py`
-**Sim status: N/A - this code only runs on real hardware, sim never exercises it at all. This is
-the ONE item with zero live validation of any kind, not even in sim.**
+**Sim status: N/A - this code only runs on real hardware, sim never exercises it at all.**
+**Hardware bench-test status (2026-09-07): PASSED, wheels off the ground.** Small forward
+throttle (0.2 m/s, safe with no ground contact) held while alternating hard-left/hard-right
+`angular_z` (+-2.0 rad/s, forcing full-range steering flips via `ros2 topic pub -r 10`), three
+cycles, ~1.5s per direction. User-observed result: steering swept smoothly between left/right
+(not an instant snap) and drive wheels spun at a steady, controlled speed throughout - no visible
+oscillation or erratic behavior. This is a qualitative bench pass, not a numeric one (no rate/
+timing measurement was captured, no on-ground driving test yet) - re-confirm normal turns don't
+feel sluggish/late once tested on the ground during real Nav2 driving, per the original caution
+below.
 - `STEERING_RATE_LIMIT = 2.0` rad/s added (mirrors the existing `THROTTLE_RATE_LIMIT` pattern) -
   rate-limits the actual servo command, added specifically because of a live hardware observation
   (steering oscillating hard during Nav2 retry cycles - encoder-wear risk).

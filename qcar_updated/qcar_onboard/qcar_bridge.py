@@ -213,6 +213,30 @@ THROTTLE_DEADBAND = 0.04
 # proportional response a flat multiplier can safely correct. Reverted back to 0.070 same session
 # pending a real re-fit (and the pending battery-voltage question, still unconfirmed - see the
 # reverted 0.140 note preserved in git history for the full undershoot data if re-attempting this).
+# 2026-09-07 LATER SAME SESSION: after reconnecting the QCar mid-session (user had noticed
+# forward feeling weaker even before the reconnect), forward calibration at the unchanged 0.070
+# regressed hard and stayed regressed - 5 separate clean check_stop_latency.py runs (1m @ 0.4m/s)
+# gave 0.582x-0.833x (mostly clustered 0.58-0.65x), not the ~0.97-1.03x this value held all
+# session. A fresh battery swap (already done earlier this session) did NOT fix it, and repeated
+# forward/reverse driving to "warm up" did NOT trend it back toward baseline either - both rule
+# out battery and transient/cold-start explanations. Notably the OPPOSITE direction (reverse) was
+# comparatively much less affected (0.82-0.89x) - inverts the earlier finding that reverse was the
+# battery-sensitive direction, so this isn't the same mechanism. Root cause not identified
+# (physical check of wheels/connectors recommended but not done before this change) - nudging the
+# gain up modestly (not a full 1/0.62 correction, given how badly a flat multiplier overshot
+# earlier in this same file's history) as a practical same-day workaround.
+# Tested 0.085: 0.308 m/s @ 1m (ratio 0.770x) - improved from the 0.58-0.65x cluster but still
+# short. Stepped to 0.10 next: 0.368 m/s (0.921x), then re-tested again at 0.10 and got 0.466 m/s
+# (1.165x, overshoot) - no gain change between those two, pure run-to-run variability. Across all
+# clean (non-collision) runs today, forward ranged 0.582x-1.165x at fixed gains - real,
+# intermittent traction variability the tool's single-run ratio can't reliably calibrate against,
+# not a stable deficiency a static gain value can fully correct. Settled back on 0.085 (between
+# the tested 0.070 baseline and the 0.10 that overshot) as a reasonable middle value given the
+# noise - not claimed to be precisely fitted. Re-tested at 0.085: 0.418 m/s @ 1m (ratio 1.045x,
+# good) - but given the whole point of the note above is that single-run ratios are noisy, this
+# one good reading isn't treated as vindication either. Reverted back to 0.070, the original
+# validated baseline, at the user's decision - see the noise-floor finding above for why a static
+# gain isn't being chased further today.
 THROTTLE_GAIN = 0.070
 
 # 2026-09-01: reverse silently reused THROTTLE_DEADBAND/THROTTLE_GAIN above (both
@@ -569,9 +593,16 @@ def main():
                         if stall_start_time is None:
                             stall_start_time = now
                         elif now - stall_start_time > STALL_TIMEOUT:
-                            print('STALL: throttle %.2f commanded for >%.1fs with no encoder '
-                                  'motion - cutting throttle (see user_manual_system_hardware.pdf '
-                                  'stalled-motor caution)' % (current_throttle, STALL_TIMEOUT))
+                            # Timestamped so a STALL line can be cross-referenced against the dev
+                            # PC's Nav2 launch log (which prints raw epoch seconds) - this is the
+                            # QCar's own time.time(), same clock qcar_clock_offset corrects for,
+                            # so subtract/add that offset when lining it up against dev PC logs.
+                            print('[%s | epoch %.3f] STALL: throttle %.2f commanded for >%.1fs '
+                                  'with no encoder motion - cutting throttle (see '
+                                  'user_manual_system_hardware.pdf stalled-motor caution)' % (
+                                      time.strftime('%H:%M:%S', time.localtime(now)) +
+                                      '.%03d' % int((now % 1) * 1000),
+                                      now, current_throttle, STALL_TIMEOUT))
                             target_linear = 0.0
                             current_throttle = 0.0
                             stall_start_time = None
