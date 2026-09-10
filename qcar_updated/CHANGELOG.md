@@ -1,5 +1,234 @@
 # Changelog
 
+## 2026-09-10 - THROTTLE_GAIN re-fit to 0.077; map/localization/LiDAR range all found to share a
+## consistent ~3-11% "world reads smaller than reality" bias
+
+University hardware test session, following the plan in `documents/test_plan_2026-09-10.md` (Test
+1 - map quality, Test 2 - localization accuracy ground-truth), plus an ad hoc Test 3 added mid-
+session to chase the root cause. Full writeup in `documents/test_results_2026-09-10.md`.
+
+**THROTTLE_GAIN recalibration**: three clean 2m `check_stop_latency.py` forward runs (0.3/0.4/0.45
+m/s) gave a tight, repeatable ~10% undershoot (ratios 0.893x/0.878x/0.903x) - unlike the wide,
+noisy spread from the 2026-09-07 post-reconnect investigation, a tight cluster across 3 different
+speeds is a real, stable gain error. `THROTTLE_GAIN: 0.070 -> 0.078` (avg correction factor 1.122),
+live-verified clean (1.072x), then nudged to the final value `0.077` at the user's request (not
+separately re-verified at this exact value, but 0.078 tested clean right next to it). **Revert**:
+`0.077 -> 0.070` if a fresh forward `check_stop_latency.py` run doesn't land close to 1.0x.
+`REVERSE_GAIN` left unchanged (`0.070`) - reverse stayed noisy across the same 3 speeds
+(1.209x/0.996x/1.050x, no trend) and its stop-latency/extra-distance were consistently 2-4x worse
+than forward's at every speed tested (e.g. 1.16s/0.43m vs forward's 0.51s/0.11m) - not fixable by
+a static gain change, still an open item.
+
+**Clock-offset measurement artifact found and corrected**: the standard fresh-SSH-per-sample
+`qcar_clock_offset` measurement (per `scripts/qcar_relay_node.py`'s own docstring) gave a wide,
+noisy spread today (mean 0.93s, range 0.28-1.58s) - traced to SSH's own per-connection handshake
+overhead loading asymmetrically onto the measurement, not real clock skew (each sample opens a
+brand-new SSH connection, and the handshake time is front-loaded onto the "outbound" leg only,
+breaking the symmetric-latency assumption the offset formula depends on). Re-measured over a
+single persistent SSH connection (`ControlMaster`) instead - result was tight and clean (stdev
+~0.12-0.36s vs the fresh-connection method's much wider spread), showing the true offset is on the
+order of tens of milliseconds, not ~0.9s. After a QCar reboot (fresh battery) mid-session,
+re-measured the same way: 11/12 samples within 0.016-0.021s, used `0.019` (a first attempt to
+start the relay landed on `0.19` by a decimal-place typo, caught and corrected before any driving).
+
+**Goal-sending bug found**: `ros2 topic pub /goal_pose ... --once` intermittently dropped the
+goal entirely (no BT tick, no planner call, robot never moved) - traced to `bt_navigator`'s
+`/goal_pose` subscription using `BEST_EFFORT` reliability with no retransmission, combined with
+`--once`'s short-lived publisher process racing the DDS discovery handshake. Switched to
+`ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose ...` instead, which uses
+a reliable, handshaked action protocol (explicit accept/reject, no silent drops) and also reports
+completion directly - removes the need for a separate monitoring tool for basic goal-completion
+detection. `scripts/monitor_goal_timing.py` also hit its own race this session (mis-seeded an
+already-accepted goal as "pre-existing" and sat waiting for a new one that never came) - not fixed,
+worked around by reading `/amcl_pose` directly instead once the robot was confirmed stationary via
+`/odom` velocity.
+
+**Test 1 - Map Quality**: 3 reference spans (RViz `Publish Point` map-frame distance vs tape
+measurement) all showed the map underestimating real distance by ~4-7%, uniformly across very
+different lengths (1.3-5.5m) and orientations - Span A (long corridor) 5.3% under, Span B
+(corridor width) 6.8% under, Span C (alcove/doorway) 3.9% under. A consistent one-directional bias
+across such different spans points to a real map-scale error, not corner-picking noise.
+
+**Test 2 - Localization Accuracy Ground-Truth**: same straight 2m goal (sent via the action
+client above), 3 trials, robot reset to the same origin tape mark each time, final AMCL pose
+compared against direct physical tape measurement (forward distance, plus yaw derived from
+front/rear-wheel lateral offsets and `WHEELBASE=0.25725`). AMCL yaw matched the tape-derived yaw
+closely on both trials it was checked (4.93 vs 4.45deg, -2.21 vs -2.23deg) - strong confirmation
+AMCL's orientation estimate is accurate. AMCL forward-distance consistently under-reported the
+tape-measured distance, and the gap grew trial to trial: 6.7% -> 8.5% -> 10.6%. Same direction and
+similar magnitude to Test 1's map-scale finding - consistent with AMCL correctly localizing within
+the map's own (slightly compressed) coordinate frame rather than a separate localization bug.
+
+**Test 3 - LiDAR raw-range calibration curve (ad hoc, 5 points, 0.5-3m)**: added mid-session to
+isolate root cause between the LiDAR sensor itself vs. the SLAM/mapping pipeline. Robot positioned
+with the LiDAR's rotation center at 5 tape-measured distances from a flat wall; raw `/scan`'s
+straight-ahead beam always showed a clean V-shaped minimum across neighboring beams (confirms real
+wall geometry, not noise):
+
+| tape distance | raw LiDAR range | % short |
+|---|---|---|
+| 0.5m | 0.4903m | 1.94% |
+| 1.0m | 0.968m | 3.20% |
+| 2.0m (x2) | 1.884m / 1.890m | 5.65% avg |
+| 3.0m | 2.7616m | 7.95% |
+
+**% error grows roughly linearly with distance** (~+1.9 points/meter) rather than staying flat (a
+pure scale error) or staying at a constant absolute gap (a pure offset error) - the absolute gap
+grows closer to quadratically with distance. Least-squares fit across all 5 points:
+**`raw ≈ 0.910 * true + 0.053m`** - i.e. a combined ~9% range-scale compression plus a small
+positive fixed offset, not one or the other alone. Same direction as Test 1/2 but smaller
+magnitude at short range - confirms a real bias exists at the sensor level, but the larger
+~5-11% map/AMCL errors aren't fully explained by this alone.
+
+**Synthesis**: all three tests point to one shared root cause rather than three separate bugs - a
+consistent "the world reads smaller than reality" bias that grows as it propagates: raw LiDAR
+(1.9-8.0%, growing with range per the curve above) -> SLAM-built map (3.9-6.8%) -> AMCL localized
+pose (6.7-10.6%, growing trial to trial). Leading hypothesis: the LiDAR's own range-scale
+nonlinearity gets amplified through Cartographer's SLAM optimization into the larger map-scale
+error, which AMCL then inherits directly since it localizes purely within the map's own coordinate
+frame. **Not yet fixed** - the calibration curve above is characterized well enough now (5 points,
+low noise, clean fit) to hand off as a correction curve if the LiDAR driver/firmware exposes a
+range-scale or range-offset parameter; that correction itself was not attempted this session.
+
+**Reverse stop-latency spot-check (1m @ -0.3 m/s, single run)**: ratio 0.859x, stop latency
+**0.403s**, extra distance **0.075m** - both comparable to forward's normal numbers, NOT the
+2-4x-worse pattern seen in every other reverse run this session (1.16s/0.43m, 1.83s/0.28m, etc.).
+Confirms the reverse stop-latency problem is real but intermittent, not a fixed always-present
+defect - consistent with run-to-run traction variability rather than a stable calibration gap.
+
+**Physical wheel/connector check - done, no mechanical defect found**: outstanding since
+2026-09-07. All 4 wheels spin freely and smoothly by hand, no binding/grinding/roughness. Found
+(and initially misread as a possible fault, then clarified): on each axle, turning one wheel by
+hand makes the other wheel on the same axle turn in the opposite direction at the same rate - this
+is completely normal for the rear (driven) axle, which has an open differential (with the motor
+not resisting, `left_speed + right_speed = 0` is exactly the expected differential behavior, not a
+fault). The front axle's coupling turned out to be normal too, once clarified (tie-rod steering
+linkage). **Conclusion**: no broken wheel or connector explains the session's traction variability
+or reverse asymmetry - the open differential naturally redistributing torque toward whichever
+wheel has momentarily less resistance is a real, physically-expected mechanical contributor to
+that variability instead, and not something a static software gain constant could ever fully
+correct for.
+
+**Goal 2 repeated 3x on real hardware (same exact goal as the 2026-09-07 report), real run-to-run
+planning/execution variability confirmed**: sent the identical given goal `(1.891, -1.775, yaw
+-90.0deg)` from that earlier report's own recorded data (not re-derived - cross-checked first
+against a hand-drawn/tape-measured physical diagram of the same course, which independently
+worked out to within a few cm of the same number, confirming the diagram-to-map coordinate
+mapping used). One goal-send attempt was manually canceled mid-run via
+`ros2 service call .../cancel_goal` (confirmed working cleanly - goal status went to CANCELED,
+`/odom` velocity to zero) after the user called to stop it; not counted as a trial.
+
+| | duration | recoveries | cusps | final pose | pos. error | yaw error |
+|---|---|---|---|---|---|---|
+| Original (09-07) | 21.87s | 0 | 0 | (1.905,-1.646), -81.4deg | 0.129m | +8.6deg |
+| Trial 1 | ~56s | 3 | 2 | (2.020,-1.593), -100.4deg | 0.222m | -10.4deg |
+| Trial 2 | 60.4s | 1 | 2 | (1.859,-1.632), -82.3deg | 0.146m | +7.7deg |
+| Trial 3 | 17.8s | 0 | 0 | (1.886,-1.565), -75.4deg | 0.210m | +14.6deg |
+
+Same start, same goal, same map - `SmacPlannerHybrid` planned a qualitatively different path each
+time (0 vs. 2 cusps, one of which was a real REVERSE-entering cusp/K-turn maneuver on trials 1-2
+that the original run never had), duration varied 3.4x (17.8-60.4s), and final position error
+ranged 0.146-0.222m with no run matching the original's combination of fast+clean+accurate. All 4
+runs succeeded (within Nav2's own tolerances) despite this spread. Trial 3, watched live, showed
+an additional qualitative finding: even its clean 0-cusp/0-recovery path ended with an
+unnecessary-looking final left-turn correction - Ackermann steering can't rotate in place, so
+`MPPIController`'s `GoalAngleCritic` correcting final yaw near the goal has to do it via an actual
+arcing maneuver, not a spin-in-place; Trial 3 also had the *largest* yaw error of the three (14.6
+vs 7.7-8.6deg), consistent with a late, under-cooked heading-fix rather than a deliberate part of
+the plan. **Not investigated further or tuned** - a controller-behavior observation for the
+report, not something acted on this session.
+
+**Goal 3 - new near-180-degree reversed-heading goal, 6 real attempts, 3 successes**: a fresh course
+(3.0m straight ahead of start, but final orientation 180deg reversed from the start heading - the
+same class of goal that failed outright twice on 2026-09-07, exhausting all `NavigateRecovery`
+retries both times). Since an Ackermann vehicle can't rotate in place, reaching a reversed heading
+genuinely requires a K-turn/loop-out maneuver, not just a spin - confirmed directly from a
+screenshot during one attempt: the MPPI sampled-trajectory cloud (up to 2000 candidates/cycle) had
+collapsed into a tight clump right at the robot's current pose instead of fanning out along the
+`SmacPlannerHybrid`-planned reversal path, the same "cusp-freeze" symptom the `cusp_straightener`
+smoother and `EarlyCommitCritic` were built to fix for milder cases - evidently not fully solved
+for a near-180deg case like this one. Results across 5 real attempts (2 more attempts crashed
+before completing, see below, and aren't counted here):
+
+1. **ABORTED** after ~499s (~8.3min) - `Failed to make progress`, `NavigateRecovery` retries
+   exhausted. Same failure signature as both 2026-09-07 failures.
+2. **ABORTED** after ~144s (~2.4min) - a *different* failure mode this time,
+   `Optimizer fail to compute path` (MPPI's own optimizer failing directly, not a
+   progress-checker timeout).
+3. **SUCCEEDED** after 108.6s - final pose (2.944, 0.091), yaw 156.2deg vs. commanded
+   (3.0, 0.0)/180deg - position error 0.107m (tighter than most of today's Goal 2 trials), yaw
+   error 23.8deg (exceeds the nominal 17.2deg `yaw_goal_tolerance` despite Nav2 reporting
+   SUCCEEDED - `/amcl_pose` was read slightly after the "Reached the goal!" log line, and this
+   project has already documented AMCL/pose settling further after the goal-checker declares
+   success, e.g. the 2026-08-18 stop-latency findings, so this is likely the same effect rather
+   than a new contradiction). 2 `Failed to make progress` events and 1 failed `BackUp` occurred
+   en route before it recovered and completed.
+4. **SUCCEEDED** after 38.5s - a genuinely clean run this time, re-launched fresh right after
+   attempt 3 with no other changes. **Zero** `Failed to make progress` events (vs. 2 in attempt
+   3), final pose (3.091, 0.020), yaw 176.3deg - position error 0.093m, yaw error 3.75deg (well
+   inside tolerance this time, unlike attempt 3's borderline reading). Fastest and cleanest of
+   all completed attempts by every metric.
+5. **ABORTED** ~30s in - canceled deliberately (not a navigation failure) while setting up
+   continuous `/cmd_vel`/`/odom` logging for a velocity-trace report; restarted cleanly.
+6. **SUCCEEDED** after 29.3s, with full velocity logging this time - final pose (2.764, 0.039),
+   yaw 174.0deg, position error 0.239m, yaw error 6.0deg, zero recoveries, one mid-run replan
+   (48pt/1-cusp initial path -> 22pt/4-cusp final path). Full commanded-vs-actual velocity trace
+   published: https://claude.ai/code/artifact/32985ef6-8a08-4e04-9d7d-b1dcd131f5be - shows the
+   real K-turn shape directly (ramp to the 0.3 m/s forward cap, a clean reverse segment to
+   -0.2 m/s, a struggling multi-direction-change stretch around 11-19s during the replan, then a
+   clean reverse-and-settle into the goal; peak reverse speed -0.323 m/s, peak forward 0.390 m/s).
+
+**Net finding**: this near-180deg goal class is a confirmed genuine hard case, but not a
+uniformly bad one - 3 of 5 real completed attempts today succeeded (attempt 5 doesn't count,
+canceled deliberately), and neither real failure matched either 09-07 failure's exact signature,
+each showing a different failure mode rather than one reproducible bug. The three successes
+(attempts 3, 4, 6) also spread widely on every metric despite identical goal/setup - duration
+29.3-108.6s, position error 0.093-0.239m, yaw error 3.75-23.8deg - consistent with this whole
+session's broader finding of real run-to-run variability rather than a fixable deterministic bug.
+Not tuned or fixed further this session.
+
+**Unrelated but significant: dev-PC memory exhaustion crashed the Nav2 launch tree twice today**,
+independent of any navigation logic. Both crashes showed the identical signature -
+`robot_state_publisher` and `joint_state_publisher` killed with `exit code -9` (SIGKILL) right as
+a goal attempt concluded (once after a manual cancel, once after a natural `Goal failed`) - a
+classic OOM-killer pattern, not a ROS2 or navigation bug. Root cause: Firefox alone was using
+~7-9GB RSS across 30-38 content processes on this 15GB machine, on top of a second concurrent
+Claude Code session, VS Code, and ~15 repeated Nav2 relaunches already run today - closing tabs
+mid-session didn't reliably free memory in time (RSS was still climbing right after closing some),
+so the user rebooted the dev PC entirely, which fully resolved it (11GB available after, zero
+further crashes across 2 more full launch-and-goal cycles). **Practical note for any future
+similar session**: budget for closing memory-heavy applications (or a preemptive reboot) *before*
+a long multi-hour hardware session with many repeated `ros2 launch` cycles, not reactively after
+the first crash.
+
+Each QCar-side reboot/restart during this recovery required a fresh `qcar_clock_offset`
+measurement (per the established persistent-SSH-connection method from earlier today) - values
+obtained: `0.019` (after the QCar's own earlier reboot, tight cluster), `0.011` (after the dev PC
+reboot, QCar itself unaffected, tight cluster), `0.009` (after a QCar-side battery-swap reboot
+prompted by the user wanting a fresh battery for the final attempt, noisier this time - one clear
+outlier of 0.239 excluded, remaining spread -0.04 to 0.076). All three remained in the
+tens-of-milliseconds range, nowhere near the ~0.9s the broken fresh-SSH-per-sample method would
+have suggested earlier today - the persistent-connection method held up as the reliable one across
+every remeasurement this session.
+
+**This was the last hardware session for this project** (no further hardware access expected) -
+the items below are accordingly reframed as future work / known limitations for the final report,
+not TODOs for a next session that won't happen.
+
+**Future work / known limitations (not completed, no further hardware access expected)**:
+1. An actual LiDAR range-scale/offset correction using the fitted curve above
+   (`raw ≈ 0.910 * true + 0.053m`) was characterized but never applied, whether via a driver/
+   firmware parameter or a downstream correction in `qcar_lidar_node.py`/`qcar_relay_node.py`.
+2. `monitor_goal_timing.py`'s goal-seeding race condition (found, not fixed - see its own note
+   above). The tool is unreliable for future use until this is fixed; read `/amcl_pose` and
+   `/odom` directly instead, as worked around this session.
+3. Reverse-direction stop-latency/extra-distance asymmetry (real but intermittent - see the
+   single-run spot-check above) was never root-caused, only characterized as differential-related
+   traction noise rather than a fixed defect.
+4. `MPPIController`'s end-of-approach heading-correction behavior (the Goal 2 Trial 3 observation
+   above) was never tuned or investigated - a candidate for future `GoalAngleCritic` weight/
+   threshold work if this project continues without further hardware access to validate against.
+
 ## 2026-09-07 - THROTTLE_GAIN raised to 0.085 after a real, unexplained forward slowdown -
 ## finding: today's calibration has more run-to-run noise than a static gain can track
 

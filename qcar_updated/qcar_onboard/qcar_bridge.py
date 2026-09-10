@@ -237,7 +237,20 @@ THROTTLE_DEADBAND = 0.04
 # one good reading isn't treated as vindication either. Reverted back to 0.070, the original
 # validated baseline, at the user's decision - see the noise-floor finding above for why a static
 # gain isn't being chased further today.
-THROTTLE_GAIN = 0.070
+# 2026-09-10 (university hardware test session): re-verified before the map-quality/localization
+# test plan (documents/test_plan_2026-09-10.md). Three clean 2m check_stop_latency.py runs
+# (0.3/0.4/0.45 m/s, forward only) gave a tight, repeatable undershoot - 0.893x, 0.878x, 0.903x -
+# unlike the wide noisy spread (0.582x-1.165x) seen in the 2026-09-07 post-reconnect investigation
+# above. A tight cluster across 3 different speeds is a real, stable gain error, not the
+# run-to-run traction noise that blocked correction last time. Correction factors were 1.120,
+# 1.138, 1.107 (avg 1.122) - applied as THROTTLE_GAIN: 0.070 -> 0.078 (0.070*1.122, rounded).
+# Reverse over the same 3 speeds was noisy again (1.209x/0.996x/1.050x, no trend) - NOT corrected
+# here, left at REVERSE_GAIN's own value; see that comment. Live-verified at 0.078 first: 2m @
+# 0.3m/s gave 0.322 m/s (ratio 1.072x, stop latency/distance normal) - confirmed the correction
+# worked. Nudged 0.078 -> 0.077 at the user's request afterward (same ballpark, not re-verified
+# live at this exact value). Revert: THROTTLE_GAIN: 0.077 -> 0.070 if a fresh forward
+# check_stop_latency.py run doesn't land close to 1.0x.
+THROTTLE_GAIN = 0.077
 
 # 2026-09-01: reverse silently reused THROTTLE_DEADBAND/THROTTLE_GAIN above (both
 # forward-only-calibrated, 2026-08-17) until today - never actually validated for reverse, and
