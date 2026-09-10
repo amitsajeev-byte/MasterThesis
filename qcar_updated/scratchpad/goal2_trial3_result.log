@@ -1,0 +1,26 @@
+Waiting for an action server to become available...
+Sending goal:
+     pose:
+  header:
+    stamp:
+      sec: 0
+      nanosec: 0
+    frame_id: map
+  pose:
+    position:
+      x: 1.891
+      y: -1.775
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: -0.7071067811865476
+      w: 0.7071067811865476
+behavior_tree: ''
+
+Goal accepted with ID: 195f6f992f9f4661bdcc31598e0deff8
+
+Result:
+    result: {}
+
+Goal finished with status: SUCCEEDED

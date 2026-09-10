@@ -1,0 +1,1087 @@
+[INFO] [launch]: All log files can be found below /home/amit/.ros/log/2026-09-10-14-24-33-795256-amit-5408
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [5411]
+[INFO] [joint_state_publisher-2]: process started with pid [5413]
+[INFO] [rviz2-3]: process started with pid [5415]
+[robot_state_publisher-1] [WARN] [1789043073.941122220] [kdl_parser]: The root link base has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1789043073.941356254] [robot_state_publisher]: got segment base
+[robot_state_publisher-1] [INFO] [1789043073.941397050] [robot_state_publisher]: got segment camera_csi_back
+[robot_state_publisher-1] [INFO] [1789043073.941400542] [robot_state_publisher]: got segment camera_csi_front
+[robot_state_publisher-1] [INFO] [1789043073.941402953] [robot_state_publisher]: got segment camera_csi_left
+[robot_state_publisher-1] [INFO] [1789043073.941405253] [robot_state_publisher]: got segment camera_csi_right
+[robot_state_publisher-1] [INFO] [1789043073.941407766] [robot_state_publisher]: got segment camera_rgb
+[robot_state_publisher-1] [INFO] [1789043073.941410290] [robot_state_publisher]: got segment hubfl
+[robot_state_publisher-1] [INFO] [1789043073.941412595] [robot_state_publisher]: got segment hubfr
+[robot_state_publisher-1] [INFO] [1789043073.941414780] [robot_state_publisher]: got segment lidar
+[robot_state_publisher-1] [INFO] [1789043073.941417021] [robot_state_publisher]: got segment wheelfl
+[robot_state_publisher-1] [INFO] [1789043073.941419199] [robot_state_publisher]: got segment wheelfr
+[robot_state_publisher-1] [INFO] [1789043073.941421428] [robot_state_publisher]: got segment wheelrl
+[robot_state_publisher-1] [INFO] [1789043073.941423653] [robot_state_publisher]: got segment wheelrr
+[rviz2-3] Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+[joint_state_publisher-2] [INFO] [1789043074.110940884] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[rviz2-3] [INFO] [1789043074.170489954] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-3] [INFO] [1789043074.170583183] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-3] [INFO] [1789043074.183617882] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-3] [INFO] [1789043075.388044069] [rviz2]: Message Filter dropping message: frame 'lidar' at time 1789043074.346 for reason 'discarding message because the queue is full'
+[INFO] [component_container_isolated-4]: process started with pid [5503]
+[component_container_isolated-4] [INFO] [1789043077.432193424] [nav2_container]: Load Library: /opt/ros/humble/lib/libmap_server_core.so
+[component_container_isolated-4] [INFO] [1789043077.454523074] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::CostmapFilterInfoServer>
+[component_container_isolated-4] [INFO] [1789043077.454559988] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[component_container_isolated-4] [INFO] [1789043077.454563393] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-4] [INFO] [1789043077.454565992] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-4] [INFO] [1789043077.458753155] [map_server]: 
+[component_container_isolated-4] 	map_server lifecycle node launched. 
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1789043077.459003258] [map_server]: Creating
+[component_container_isolated-4] [INFO] [1789043077.461262407] [nav2_container]: Load Library: /opt/ros/humble/lib/libamcl_core.so
+[component_container_isolated-4] [INFO] [1789043077.464735020] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-4] [INFO] [1789043077.464752989] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-4] [INFO] [1789043077.467984432] [amcl]: 
+[component_container_isolated-4] 	amcl lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1789043077.468489122] [amcl]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1789043077.470499322] [nav2_container]: Load Library: /opt/ros/humble/lib/libnav2_lifecycle_manager_core.so
+[component_container_isolated-4] [INFO] [1789043077.470901467] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1789043077.470913859] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1789043077.474420603] [lifecycle_manager_localization]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1789043077.475659368] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.477831976] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.477870714] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.477989350] [map_server]: Configuring
+[component_container_isolated-4] [INFO] [1789043077.478035888] [map_io]: Loading yaml file: /home/amit/humble_ws/install/qcar_updated/share/qcar_updated/maps/qcar_map_hardware.yaml
+[component_container_isolated-4] [INFO] [1789043077.478301448] [map_io]: resolution: 0.05
+[component_container_isolated-4] [INFO] [1789043077.478306111] [map_io]: origin[0]: -2.61
+[component_container_isolated-4] [INFO] [1789043077.478308597] [map_io]: origin[1]: -3.5
+[component_container_isolated-4] [INFO] [1789043077.478310812] [map_io]: origin[2]: 0
+[component_container_isolated-4] [INFO] [1789043077.478313110] [map_io]: free_thresh: 0.25
+[component_container_isolated-4] [INFO] [1789043077.478315305] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-4] [INFO] [1789043077.478317730] [map_io]: mode: trinary
+[component_container_isolated-4] [INFO] [1789043077.478320872] [map_io]: negate: 0
+[component_container_isolated-4] [INFO] [1789043077.480588415] [map_io]: Loading image_file: /home/amit/humble_ws/install/qcar_updated/share/qcar_updated/maps/qcar_map_hardware.pgm
+[component_container_isolated-4] [INFO] [1789043077.482163192] [map_io]: Read map /home/amit/humble_ws/install/qcar_updated/share/qcar_updated/maps/qcar_map_hardware.pgm: 154 X 96 map @ 0.05 m/cell
+[component_container_isolated-4] [INFO] [1789043077.483620362] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.483733091] [amcl]: Configuring
+[component_container_isolated-4] [INFO] [1789043077.483921933] [amcl]: initTransforms
+[component_container_isolated-4] [INFO] [1789043077.489176251] [amcl]: initPubSub
+[component_container_isolated-4] [INFO] [1789043077.490925377] [amcl]: Subscribed to map topic.
+[component_container_isolated-4] [INFO] [1789043077.492173099] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.492244118] [map_server]: Activating
+[component_container_isolated-4] [INFO] [1789043077.492321196] [map_server]: Creating bond (map_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1789043077.492345509] [amcl]: Received a 154 X 96 map @ 0.050 m/pix
+[rviz2-3] [INFO] [1789043077.501131622] [rviz2]: Trying to create a map of size 154 x 96 using 1 swatches
+[rviz2-3] [ERROR] [1789043077.533735131] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+[rviz2-3] active samplers with a different type refer to the same texture image unit
+[component_container_isolated-4] [INFO] [1789043077.594271900] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-4] [INFO] [1789043077.594371990] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.594818565] [amcl]: Activating
+[component_container_isolated-4] [INFO] [1789043077.594898532] [amcl]: initialPoseReceived
+[component_container_isolated-4] [INFO] [1789043077.595115962] [amcl]: Setting pose (1789043077.595116): 0.000 0.000 0.000
+[component_container_isolated-4] [INFO] [1789043077.596256856] [amcl]: Creating bond (amcl) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1789043077.613336879] [nav2_container]: Load Library: /opt/ros/humble/lib/libcontroller_server_core.so
+[component_container_isolated-4] [INFO] [1789043077.622834809] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-4] [INFO] [1789043077.622907847] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-4] [INFO] [1789043077.631788572] [controller_server]: 
+[component_container_isolated-4] 	controller_server lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1789043077.636922166] [controller_server]: Creating controller server
+[component_container_isolated-4] [INFO] [1789043077.641268486] [local_costmap.local_costmap]: 
+[component_container_isolated-4] 	local_costmap lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1789043077.642266568] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1789043077.643833201] [nav2_container]: Load Library: /opt/ros/humble/lib/libsmoother_server_core.so
+[component_container_isolated-4] [INFO] [1789043077.646209338] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-4] [INFO] [1789043077.646226569] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-4] [INFO] [1789043077.650851507] [smoother_server]: 
+[component_container_isolated-4] 	smoother_server lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1789043077.651660293] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1789043077.653134417] [nav2_container]: Load Library: /opt/ros/humble/lib/libplanner_server_core.so
+[component_container_isolated-4] [INFO] [1789043077.654687745] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-4] [INFO] [1789043077.654701724] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-4] [INFO] [1789043077.658993807] [planner_server]: 
+[component_container_isolated-4] 	planner_server lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1789043077.659754691] [planner_server]: Creating
+[component_container_isolated-4] [INFO] [1789043077.666097862] [global_costmap.global_costmap]: 
+[component_container_isolated-4] 	global_costmap lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1789043077.666327253] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1789043077.668212327] [nav2_container]: Load Library: /opt/ros/humble/lib/libbehavior_server_core.so
+[component_container_isolated-4] [INFO] [1789043077.673530429] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-4] [INFO] [1789043077.673558546] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-4] [INFO] [1789043077.678133309] [behavior_server]: 
+[component_container_isolated-4] 	behavior_server lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1789043077.680749553] [amcl]: createLaserObject
+[component_container_isolated-4] [INFO] [1789043077.680825219] [nav2_container]: Load Library: /opt/ros/humble/lib/libbt_navigator_core.so
+[component_container_isolated-4] [INFO] [1789043077.683632612] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-4] [INFO] [1789043077.683650234] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-4] [INFO] [1789043077.691883878] [bt_navigator]: 
+[component_container_isolated-4] 	bt_navigator lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1789043077.691963859] [bt_navigator]: Creating
+[component_container_isolated-4] [INFO] [1789043077.693829638] [nav2_container]: Load Library: /opt/ros/humble/lib/libwaypoint_follower_core.so
+[component_container_isolated-4] [INFO] [1789043077.695282436] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-4] [INFO] [1789043077.695312772] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-4] [INFO] [1789043077.700029060] [lifecycle_manager_localization]: Server amcl connected with bond.
+[component_container_isolated-4] [INFO] [1789043077.700059983] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.700068711] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.703013915] [waypoint_follower]: 
+[component_container_isolated-4] 	waypoint_follower lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1789043077.703565881] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1789043077.705115267] [nav2_container]: Load Library: /opt/ros/humble/lib/libvelocity_smoother_core.so
+[component_container_isolated-4] [INFO] [1789043077.706538392] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-4] [INFO] [1789043077.706560587] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-4] [INFO] [1789043077.711635786] [velocity_smoother]: 
+[component_container_isolated-4] 	velocity_smoother lifecycle node launched. 
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1789043077.713151830] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1789043077.713175657] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1789043077.717496055] [lifecycle_manager_navigation]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1789043077.718700802] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.725526350] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.725570298] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.725697823] [controller_server]: Configuring controller interface
+[component_container_isolated-4] [INFO] [1789043077.725888468] [controller_server]: getting goal checker plugins..
+[component_container_isolated-4] [INFO] [1789043077.725983049] [controller_server]: Controller frequency set to 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043077.726019235] [local_costmap.local_costmap]: Configuring
+[component_container_isolated-4] [INFO] [1789043077.728454951] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[component_container_isolated-4] [INFO] [1789043077.733006227] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container_isolated-4] [INFO] [1789043077.738829288] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[component_container_isolated-4] [INFO] [1789043077.738861086] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1789043077.739592884] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1789043077.745945124] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container_isolated-4] [INFO] [1789043077.746997085] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-4] [INFO] [1789043077.747347407] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container_isolated-4] [INFO] [1789043077.749698497] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[component_container_isolated-4] [INFO] [1789043077.751551483] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[component_container_isolated-4] [INFO] [1789043077.754306774] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[component_container_isolated-4] [INFO] [1789043077.754352316] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[component_container_isolated-4] [INFO] [1789043077.755064970] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[component_container_isolated-4] [INFO] [1789043077.755088203] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[component_container_isolated-4] [INFO] [1789043077.755466242] [controller_server]: GoalCritic instantiated with 1 power and 8.000000 weight.
+[component_container_isolated-4] [INFO] [1789043077.755485381] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[component_container_isolated-4] [INFO] [1789043077.755879749] [controller_server]: GoalAngleCritic instantiated with 1 power, 10.000000 weight, and 0.500000 angular threshold.
+[component_container_isolated-4] [INFO] [1789043077.755901937] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[component_container_isolated-4] [INFO] [1789043077.756643812] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 10.000000 weight
+[component_container_isolated-4] [INFO] [1789043077.756666537] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[component_container_isolated-4] [INFO] [1789043077.757181373] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[component_container_isolated-4] [INFO] [1789043077.757908254] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Reversing allowed.
+[component_container_isolated-4] [INFO] [1789043077.757936758] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[component_container_isolated-4] [INFO] [1789043077.759731382] [controller_server]: EarlyCommitCritic instantiated with 1 power, 15.000000 weight, offset_from_furthest 3, early_time_steps 10, max_lead_distance 0.300000, forward_preference false
+[component_container_isolated-4] [INFO] [1789043077.759772404] [controller_server]: Critic loaded : mppi::critics::EarlyCommitCritic
+[component_container_isolated-4] [INFO] [1789043077.767348444] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043077.770349832] [MPPIController]: Configured MPPI Controller: FollowPath
+[component_container_isolated-4] [INFO] [1789043077.770374102] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container_isolated-4] [INFO] [1789043077.775835591] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.775937902] [smoother_server]: Configuring smoother server
+[component_container_isolated-4] [INFO] [1789043077.780435873] [smoother_server]: Created smoother : cusp_straightener of type qcar_updated::smoothers::CuspStraightenerSmoother
+[component_container_isolated-4] [INFO] [1789043077.780818510] [smoother_server]: CuspStraightenerSmoother instantiated with straight_distance 0.210, extend_distance 0.150, min_lead_distance 0.300
+[component_container_isolated-4] [INFO] [1789043077.780849657] [smoother_server]: Smoother Server has cusp_straightener  smoothers available.
+[component_container_isolated-4] [INFO] [1789043077.784192345] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043077.784281331] [planner_server]: Configuring
+[component_container_isolated-4] [INFO] [1789043077.784310526] [global_costmap.global_costmap]: Configuring
+[component_container_isolated-4] [INFO] [1789043077.787430130] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container_isolated-4] [INFO] [1789043077.788252206] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-4] [INFO] [1789043077.788831456] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-4] [INFO] [1789043077.788858316] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-4] [INFO] [1789043077.789528672] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container_isolated-4] [INFO] [1789043077.792240423] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-4] [INFO] [1789043077.792281966] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1789043077.792978787] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1789043077.805269432] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner/SmacPlannerHybrid
+[component_container_isolated-4] [INFO] [1789043077.805314441] [planner_server]: Configuring GridBased of type SmacPlannerHybrid
+[component_container_isolated-4] [INFO] [1789043077.807230236] [planner_server]: Even sized heuristic lookup table size set 400.000000, increasing size by 1 to make odd
+[component_container_isolated-4] [INFO] [1789043077.858951206] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 154 X 96 at 0.050000 m/pix
+[rviz2-3] [INFO] [1789043078.011965237] [rviz2]: Message Filter dropping message: frame 'lidar' at time 1789043076.951 for reason 'discarding message because the queue is full'
+[component_container_isolated-4] [INFO] [1789043085.491648491] [planner_server]: Configured plugin GridBased of type SmacPlannerHybrid with maximum iterations 1000000, max on approach iterations 1000, and allowing unknown traversal. Tolerance 0.50.Using motion model: Reeds-Shepp.
+[component_container_isolated-4] [INFO] [1789043085.491700323] [planner_server]: Planner Server has GridBased  planners available.
+[component_container_isolated-4] [INFO] [1789043085.503543546] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043085.503665340] [behavior_server]: Configuring
+[component_container_isolated-4] [INFO] [1789043085.506558253] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[component_container_isolated-4] [INFO] [1789043085.507795489] [behavior_server]: Configuring spin
+[component_container_isolated-4] [INFO] [1789043085.510019945] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[component_container_isolated-4] [INFO] [1789043085.511315234] [behavior_server]: Configuring backup
+[component_container_isolated-4] [INFO] [1789043085.515594140] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[component_container_isolated-4] [INFO] [1789043085.516875433] [behavior_server]: Configuring drive_on_heading
+[component_container_isolated-4] [INFO] [1789043085.519375393] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[component_container_isolated-4] [INFO] [1789043085.520462666] [behavior_server]: Configuring wait
+[component_container_isolated-4] [INFO] [1789043085.522534563] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[component_container_isolated-4] [INFO] [1789043085.524627390] [behavior_server]: Configuring assisted_teleop
+[component_container_isolated-4] [INFO] [1789043085.529362625] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container_isolated-4] [INFO] [1789043085.529486206] [bt_navigator]: Configuring
+[component_container_isolated-4] [INFO] [1789043085.592871145] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container_isolated-4] [INFO] [1789043085.592970478] [waypoint_follower]: Configuring
+[component_container_isolated-4] [INFO] [1789043085.599961419] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container_isolated-4] [INFO] [1789043085.600690309] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container_isolated-4] [INFO] [1789043085.600828727] [velocity_smoother]: Configuring velocity smoother
+[component_container_isolated-4] [INFO] [1789043085.603495942] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043085.603635451] [controller_server]: Activating
+[component_container_isolated-4] [INFO] [1789043085.603677686] [local_costmap.local_costmap]: Activating
+[component_container_isolated-4] [INFO] [1789043085.603693773] [local_costmap.local_costmap]: Checking transform
+[component_container_isolated-4] [INFO] [1789043085.603807783] [local_costmap.local_costmap]: start
+[component_container_isolated-4] [WARN] [1789043085.854420678] [controller_server]: Parameter controller_server.verbose not found
+[component_container_isolated-4] [INFO] [1789043085.857250407] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043085.857544635] [MPPIController]: Activated MPPI Controller: FollowPath
+[component_container_isolated-4] [INFO] [1789043085.857570394] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1789043085.960403688] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[component_container_isolated-4] [INFO] [1789043085.960443520] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043085.960605433] [smoother_server]: Activating
+[component_container_isolated-4] [INFO] [1789043085.960626935] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1789043086.062931664] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[component_container_isolated-4] [INFO] [1789043086.062971494] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043086.063189944] [planner_server]: Activating
+[component_container_isolated-4] [INFO] [1789043086.063233304] [global_costmap.global_costmap]: Activating
+[component_container_isolated-4] [INFO] [1789043086.063245799] [global_costmap.global_costmap]: Checking transform
+[component_container_isolated-4] [INFO] [1789043086.063333154] [global_costmap.global_costmap]: start
+[component_container_isolated-4] [INFO] [1789043087.064156315] [planner_server]: Activating plugin GridBased of type SmacPlannerHybrid
+[component_container_isolated-4] [INFO] [1789043087.065438529] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1789043087.167984643] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[component_container_isolated-4] [INFO] [1789043087.168019748] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[component_container_isolated-4] [INFO] [1789043087.168244216] [behavior_server]: Activating
+[component_container_isolated-4] [INFO] [1789043087.168267805] [behavior_server]: Activating spin
+[component_container_isolated-4] [INFO] [1789043087.168291635] [behavior_server]: Activating backup
+[component_container_isolated-4] [INFO] [1789043087.168303046] [behavior_server]: Activating drive_on_heading
+[component_container_isolated-4] [INFO] [1789043087.168314150] [behavior_server]: Activating wait
+[component_container_isolated-4] [INFO] [1789043087.168324362] [behavior_server]: Activating assisted_teleop
+[component_container_isolated-4] [INFO] [1789043087.168337925] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1789043087.271122359] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[component_container_isolated-4] [INFO] [1789043087.271186792] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[component_container_isolated-4] [INFO] [1789043087.271495808] [bt_navigator]: Activating
+[component_container_isolated-4] [INFO] [1789043087.317027175] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1789043087.419263467] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[component_container_isolated-4] [INFO] [1789043087.419345766] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[component_container_isolated-4] [INFO] [1789043087.420023036] [waypoint_follower]: Activating
+[component_container_isolated-4] [INFO] [1789043087.420114700] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1789043087.527784456] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[component_container_isolated-4] [INFO] [1789043087.527841886] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[component_container_isolated-4] [INFO] [1789043087.528215761] [velocity_smoother]: Activating
+[component_container_isolated-4] [INFO] [1789043087.528319363] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1789043087.636078604] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[component_container_isolated-4] [INFO] [1789043087.636166300] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-4] [INFO] [1789043087.636184714] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[rviz2-3] [INFO] [1789043087.793963695] [rviz2]: Message Filter dropping message: frame 'lidar' at time 1789043077.753 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043105.954639239] [bt_navigator]: Begin navigating from current location (0.00, 0.00) to (3.00, 0.00)
+[component_container_isolated-4] [INFO] [1789043105.977499971] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043105.977570191] [smoother_server]: smooth(): path has 48 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043105.977590912] [smoother_server]:   cusp at idx=26: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0713)
+[component_container_isolated-4] [INFO] [1789043106.015119074] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043106.015170861] [smoother_server]: smooth(): path has 48 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043106.015189465] [smoother_server]:   cusp at idx=26: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0713)
+[component_container_isolated-4] [INFO] [1789043106.035164943] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1789043106.035223682] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[component_container_isolated-4] [INFO] [1789043106.039607033] [controller_server]: Optimizer reset
+[rviz2-3] [INFO] [1789043122.198744481] [rviz2]: Message Filter dropping message: frame 'lidar' at time 1789043121.137 for reason 'discarding message because the queue is full'
+[rviz2-3] [INFO] [1789043122.390283982] [rviz2]: Message Filter dropping message: frame 'odom' at time 1789043121.166 for reason 'discarding message because the queue is full'
+[rviz2-3] [INFO] [1789043124.730187255] [rviz2]: Message Filter dropping message: frame 'lidar' at time 1789043123.642 for reason 'discarding message because the queue is full'
+[rviz2-3] [INFO] [1789043124.948090837] [rviz2]: Message Filter dropping message: frame 'odom' at time 1789043123.767 for reason 'discarding message because the queue is full'
+[component_container_isolated-4] [WARN] [1789043132.088946933] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [ERROR] [1789043136.035363792] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789043136.036108195] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043136.055018050] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043136.055465659] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043136.055909659] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043141.056044449] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043141.115060697] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043141.115128452] [smoother_server]: smooth(): path has 49 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043141.115139780] [smoother_server]:   cusp at idx=23: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0591)
+[component_container_isolated-4] [INFO] [1789043141.135270263] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043141.137858124] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043153.276473429] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043153.276990267] [smoother_server]: smooth(): path has 46 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043153.277004405] [smoother_server]:   cusp at idx=24: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0367)
+[component_container_isolated-4] [INFO] [1789043153.288473908] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1789043153.335399760] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1789043161.941524536] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043162.409478229] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043162.409546408] [smoother_server]: smooth(): path has 31 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043162.409562606] [smoother_server]:   cusp at idx=1: forward-entering, skipped (along=0.1394)
+[component_container_isolated-4] [INFO] [1789043162.409573395] [smoother_server]:   cusp at idx=8: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0713)
+[component_container_isolated-4] [WARN] [1789043162.424949135] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043162.435402973] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1789043162.740263729] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043163.456603773] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043163.456665183] [smoother_server]: smooth(): path has 27 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043163.456675016] [smoother_server]:   cusp at idx=5: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0722)
+[component_container_isolated-4] [WARN] [1789043163.475074951] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1789043163.488407663] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043163.488453717] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1789043164.138018636] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043187.191727676] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [ERROR] [1789043191.586522422] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789043191.587016090] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043191.605186755] [behavior_server]: Running backup
+[component_container_isolated-4] [INFO] [1789043191.605332763] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[component_container_isolated-4] [INFO] [1789043195.805433655] [behavior_server]: backup completed successfully
+[component_container_isolated-4] [INFO] [1789043195.855089058] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043195.855182881] [smoother_server]: smooth(): path has 25 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043195.855199854] [smoother_server]:   cusp at idx=4: REVERSE-entering but only 0.230m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0708)
+[component_container_isolated-4] [INFO] [1789043195.875929758] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043195.878357729] [controller_server]: Optimizer reset
+[component_container_isolated-4] [WARN] [1789043205.731789180] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043206.502673953] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043206.565638556] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043206.629848306] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043206.798501524] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043206.867476147] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043206.938221200] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.103748212] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.171505577] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.238908760] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.406312048] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.477605267] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.548716008] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.709413675] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.776087775] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.842922516] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043207.906624945] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043208.072008451] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043208.130842662] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043208.187059856] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043208.245697529] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043208.306028525] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043208.329982327] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043208.360074058] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043208.416111817] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043208.422753100] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043208.422818689] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-4] [WARN] [1789043208.422887705] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043208.434947442] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043208.435631954] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043208.436612205] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043213.436746561] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043213.485152127] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043213.485224342] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043213.485243675] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043213.485259322] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043213.525016416] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043213.525074675] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043213.525094159] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043213.525109802] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043213.564998985] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043213.567613322] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043213.583143645] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043213.595441967] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043213.595528446] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-4] [WARN] [1789043213.595609872] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043213.615004182] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043213.615160624] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043213.615180930] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043213.615191925] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043213.644940515] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043213.645192780] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043213.645501924] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043218.645652282] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043218.685008057] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043218.685076485] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043218.685094568] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043218.685109177] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043218.725013419] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043218.725065024] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043218.725076367] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043218.725086484] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043218.744981324] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043218.747635596] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043218.765563011] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043218.777380805] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043218.777916427] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-4] [WARN] [1789043218.778211556] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043218.794986144] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043218.795843912] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043218.795866832] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043218.795874422] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043218.827595922] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043218.827823657] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043218.828153668] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043223.828278154] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043223.876481082] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043223.876556758] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043223.876570663] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043223.876583357] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043223.918473514] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043223.918520246] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043223.918531764] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043223.918540508] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043223.935070820] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043223.938811157] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043223.955789091] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043223.969614048] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043223.969669194] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-4] [WARN] [1789043223.969713241] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043223.987662784] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043223.987767532] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043223.987775965] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043223.987781253] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043224.014879636] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043224.017511572] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043224.018174022] [behavior_server]: Running wait
+[component_container_isolated-4] [WARN] [1789043228.835117727] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1789043229.018300626] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043229.064993719] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043229.065050121] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043229.065060168] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043229.065068894] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043229.105517079] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043229.105577026] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043229.105588847] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043229.105599164] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043229.135465444] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043229.138290196] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043229.149851362] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043229.159896176] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043229.160348102] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-4] [WARN] [1789043229.160391234] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043229.175518739] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043229.175711451] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043229.175736572] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043229.175748387] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043229.205505288] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043229.205727868] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043229.206135557] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043234.206356668] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043234.255393762] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043234.255457796] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043234.255471295] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043234.255480935] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043234.295342222] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043234.295401629] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043234.295412686] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043234.295421212] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043234.315380349] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043234.318587958] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043234.331512050] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043234.341363284] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043234.341842521] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-4] [WARN] [1789043234.342121698] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043234.355495937] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043234.356051040] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043234.356064549] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043234.356070282] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043234.390560022] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043234.390734450] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043234.391102652] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043239.391240308] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043239.438664610] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043239.438723206] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043239.438741472] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043239.438755132] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043239.475403024] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043239.475465534] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043239.475476513] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043239.475486880] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043239.495556595] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043239.498932078] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043239.510423926] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043239.520144908] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043239.520636421] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-4] [WARN] [1789043239.520888327] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043239.535430097] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043239.535561953] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043239.535571180] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043239.535576272] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043239.565268186] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043239.565465470] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043239.565961959] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043244.567030746] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043244.615778235] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043244.615855268] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043244.615874092] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043244.615887446] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043244.646625206] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043244.646676792] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043244.646693355] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043244.646706473] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043244.665693855] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043244.668480180] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043244.680624320] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043244.689724448] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043244.690215983] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-4] [WARN] [1789043244.690513327] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043244.709657643] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043244.713606797] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043244.713925305] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043244.714098571] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043244.736389984] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043244.737510119] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043244.738335040] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043249.738611378] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043249.789478203] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043249.789543531] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043249.789556995] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043249.789567679] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043249.825359529] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043249.825409524] [smoother_server]: smooth(): path has 20 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043249.825419153] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.073m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0176)
+[component_container_isolated-4] [INFO] [1789043249.825427140] [smoother_server]:   cusp at idx=16: forward-entering, skipped (along=0.0734)
+[component_container_isolated-4] [INFO] [1789043249.846742875] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043249.849477333] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043249.867199758] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043249.875232558] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043249.875328679] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-4] [WARN] [1789043249.875424327] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1789043249.905205888] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [ERROR] [1789043249.905406826] [bt_navigator]: Goal failed
+[rviz2-3] [INFO] [1789043397.745213023] [rviz2]: Setting goal pose: Frame:map, Position(2.61007, -0.000372291, 0), Orientation(0, 0, 0.999998, 0.0019841) = Angle: 3.13762
+[component_container_isolated-4] [INFO] [1789043397.745972978] [bt_navigator]: Begin navigating from current location (-0.03, -0.01) to (2.61, -0.00)
+[component_container_isolated-4] [INFO] [1789043397.767649629] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043397.767717438] [smoother_server]: smooth(): path has 42 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043397.767738171] [smoother_server]:   cusp at idx=23: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0479)
+[component_container_isolated-4] [INFO] [1789043397.796314192] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043397.796381138] [smoother_server]: smooth(): path has 42 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043397.796398740] [smoother_server]:   cusp at idx=23: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0479)
+[component_container_isolated-4] [INFO] [1789043397.816638095] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043397.819241125] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043429.136523001] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043429.136578676] [smoother_server]: smooth(): path has 25 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043429.136595228] [smoother_server]:   cusp at idx=6: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0299)
+[component_container_isolated-4] [WARN] [1789043429.156286166] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043429.166755670] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [ERROR] [1789043434.016791640] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789043434.016857023] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043434.036396941] [behavior_server]: Running backup
+[component_container_isolated-4] [INFO] [1789043437.236608936] [behavior_server]: backup completed successfully
+[component_container_isolated-4] [INFO] [1789043437.306383281] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043437.306447606] [smoother_server]: smooth(): path has 28 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043437.306470863] [smoother_server]:   cusp at idx=8: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0430)
+[component_container_isolated-4] [INFO] [1789043437.346571646] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043437.349019229] [controller_server]: Optimizer reset
+[component_container_isolated-4] [WARN] [1789043439.948105071] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.7203 Hz
+[component_container_isolated-4] [INFO] [1789043439.966353638] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043439.966411705] [smoother_server]: smooth(): path has 22 points, 3 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043439.966429882] [smoother_server]:   cusp at idx=3: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.1394)
+[component_container_isolated-4] [INFO] [1789043439.966447411] [smoother_server]:   cusp at idx=8: forward-entering, skipped (along=0.1389)
+[component_container_isolated-4] [INFO] [1789043439.966456530] [smoother_server]:   cusp at idx=12: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.1394)
+[component_container_isolated-4] [WARN] [1789043439.986430943] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043439.996715434] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1789043441.006534506] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043441.006586402] [smoother_server]: smooth(): path has 19 points, 0 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043441.046690293] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [ERROR] [1789043478.596729041] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789043478.596817590] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043478.616309147] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043478.616509986] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043478.616938683] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043483.617085350] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043483.666350982] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043483.666409743] [smoother_server]: smooth(): path has 18 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043483.666426676] [smoother_server]:   cusp at idx=4: forward-entering, skipped (along=0.0722)
+[component_container_isolated-4] [INFO] [1789043483.666438293] [smoother_server]:   cusp at idx=13: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0615)
+[component_container_isolated-4] [INFO] [1789043483.686636412] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043483.690161575] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043491.803273390] [controller_server]: Reached the goal!
+[component_container_isolated-4] [INFO] [1789043491.836204401] [bt_navigator]: Goal succeeded
+[rviz2-3] [INFO] [1789043504.611657433] [rviz2]: Setting goal pose: Frame:map, Position(-0.00375831, 0.0175921, 0), Orientation(0, 0, -0.00908978, 0.999959) = Angle: -0.0181798
+[component_container_isolated-4] [INFO] [1789043504.612204742] [bt_navigator]: Begin navigating from current location (2.54, 0.18) to (-0.00, 0.02)
+[component_container_isolated-4] [INFO] [1789043504.632657957] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043504.632715493] [smoother_server]: smooth(): path has 45 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043504.632733056] [smoother_server]:   cusp at idx=16: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0324)
+[component_container_isolated-4] [INFO] [1789043504.672616346] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043504.672667688] [smoother_server]: smooth(): path has 45 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043504.672676381] [smoother_server]:   cusp at idx=16: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0324)
+[component_container_isolated-4] [INFO] [1789043504.692541352] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043504.695170198] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043542.842753779] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789043542.842859342] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043542.862718966] [behavior_server]: Running backup
+[component_container_isolated-4] [INFO] [1789043546.562992579] [behavior_server]: backup completed successfully
+[component_container_isolated-4] [INFO] [1789043546.612522354] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043546.612579100] [smoother_server]: smooth(): path has 28 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043546.612596182] [smoother_server]:   cusp at idx=2: REVERSE-entering but only 0.104m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0719)
+[component_container_isolated-4] [INFO] [1789043546.632957642] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043546.635471217] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043580.333273883] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789043580.333339552] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043580.352631885] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043580.352851653] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043580.353299641] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043585.353586879] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043585.402699447] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043585.402754371] [smoother_server]: smooth(): path has 31 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043585.402769810] [smoother_server]:   cusp at idx=4: REVERSE-entering but only 0.265m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0707)
+[component_container_isolated-4] [INFO] [1789043585.422932620] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043585.425373627] [controller_server]: Optimizer reset
+[component_container_isolated-4] [ERROR] [1789043615.423106832] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789043615.423166983] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043615.442652606] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043618.342929069] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043618.342972686] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043618.342986059] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043618.372384766] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043618.372599706] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043618.372859367] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043623.373109436] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043623.422487919] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043623.422537825] [smoother_server]: smooth(): path has 31 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043623.422545784] [smoother_server]:   cusp at idx=5: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0728)
+[component_container_isolated-4] [INFO] [1789043623.442841896] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043623.445408895] [controller_server]: Optimizer reset
+[component_container_isolated-4] [WARN] [1789043631.495652164] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [ERROR] [1789043653.443042684] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789043653.443120162] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043653.462634541] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043653.462806680] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043653.462823766] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043653.462833721] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043653.492424586] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043653.492590572] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043653.493015468] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043658.493189680] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043658.542648514] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043658.542714104] [smoother_server]: smooth(): path has 23 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043658.542730984] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.024m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0708)
+[component_container_isolated-4] [INFO] [1789043658.562882402] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043658.566337193] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043660.632532776] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043660.632583008] [smoother_server]: smooth(): path has 26 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043660.632598413] [smoother_server]:   cusp at idx=2: REVERSE-entering but only 0.279m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0707)
+[component_container_isolated-4] [INFO] [1789043660.663115451] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1789043661.912948162] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.064024821] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.113902632] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.164646161] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.216388435] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.274228341] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.331963616] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.393215494] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.455234678] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.505430705] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.554778532] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.601976922] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.650697477] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.705954043] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.760202480] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043662.815488578] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.069868043] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.122982198] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.173982110] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.226086778] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.281739944] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.339103172] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.393029610] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.450099450] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.503822350] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.557569475] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.614380777] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.655739494] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.697481861] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043663.702756326] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043663.702806052] [smoother_server]: smooth(): path has 28 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043663.702821074] [smoother_server]:   cusp at idx=3: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0710)
+[component_container_isolated-4] [WARN] [1789043663.722448115] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1789043663.738788158] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043663.738824553] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1789043663.780858095] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.830778134] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.883300694] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.935891088] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043663.986879421] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043664.037574075] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043664.083190298] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043664.131084321] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043664.178096891] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043664.224685070] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043664.274428824] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043664.324622290] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043664.374544718] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043664.424357103] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043665.670342390] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043665.723886118] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043665.779328513] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043665.834243597] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043665.882540839] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043665.932040698] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043665.984235582] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.033959597] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.084591976] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.135535132] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.185005582] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.236464699] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.296386880] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.356620362] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.417251385] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.574307639] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.630331044] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.690115442] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.749289788] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.806845563] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.859734948] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.908330413] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043666.954704921] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.000822700] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.046956027] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.100081388] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.152855277] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.205735706] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.256520744] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.309432216] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.360687035] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.410090036] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.459131574] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.508497597] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.555804703] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.604241897] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.646355908] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.690652594] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.736450757] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043667.782657405] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043667.782707788] [smoother_server]: smooth(): path has 24 points, 0 cusp(s) detected
+[component_container_isolated-4] [WARN] [1789043667.785446037] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043667.785485226] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1789043667.832465690] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.880263089] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1789043667.923944680] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789043676.882771688] [controller_server]: Reached the goal!
+[component_container_isolated-4] [INFO] [1789043676.922352648] [bt_navigator]: Goal succeeded
+[rviz2-3] [INFO] [1789043755.837801013] [rviz2]: Setting estimate pose: Frame:map, Position(-0.0082494, 0.0175921, 0), Orientation(0, 0, 0.00235849, 0.999997) = Angle: 0.00471698
+[component_container_isolated-4] [INFO] [1789043755.838024303] [amcl]: initialPoseReceived
+[component_container_isolated-4] [WARN] [1789043755.838106951] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1789043755.838068 but the latest data is at time 1789043755.810876, when looking up transform from frame [base] to frame [odom])
+[component_container_isolated-4] [INFO] [1789043755.838123616] [amcl]: Setting pose (1789043755.838124): -0.008 0.018 0.005
+[rviz2-3] [INFO] [1789043765.338160251] [rviz2]: Setting goal pose: Frame:map, Position(2.99631, 0.00860995, 0), Orientation(0, 0, -0.999999, 0.00117648) = Angle: -3.13924
+[component_container_isolated-4] [INFO] [1789043765.338716392] [bt_navigator]: Begin navigating from current location (-0.01, 0.03) to (3.00, 0.01)
+[component_container_isolated-4] [INFO] [1789043765.389240966] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043765.389295841] [smoother_server]: smooth(): path has 45 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043765.389307859] [smoother_server]:   cusp at idx=25: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0716)
+[component_container_isolated-4] [INFO] [1789043765.439221722] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043765.439278669] [smoother_server]: smooth(): path has 45 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043765.439298657] [smoother_server]:   cusp at idx=25: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0716)
+[component_container_isolated-4] [INFO] [1789043765.459141385] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043765.461652847] [controller_server]: Optimizer reset
+[rviz2-3] [INFO] [1789043776.146725853] [rviz2]: Message Filter dropping message: frame 'odom' at time 1789043775.198 for reason 'discarding message because the queue is full'
+[rviz2-3] [INFO] [1789043776.216626881] [rviz2]: Message Filter dropping message: frame 'lidar' at time 1789043775.123 for reason 'discarding message because the queue is full'
+[component_container_isolated-4] [ERROR] [1789043795.459335720] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789043795.459409407] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043795.479221114] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043805.479405661] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043805.479449155] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043805.479455820] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043805.499054010] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043805.499326862] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043805.499763719] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043810.499953088] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789043810.549265652] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043810.549321656] [smoother_server]: smooth(): path has 47 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043810.549339829] [smoother_server]:   cusp at idx=23: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0730)
+[component_container_isolated-4] [INFO] [1789043810.569284552] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043810.572560259] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043819.679205619] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043819.679260952] [smoother_server]: smooth(): path has 33 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043819.679271535] [smoother_server]:   cusp at idx=1: forward-entering, skipped (along=0.1389)
+[component_container_isolated-4] [INFO] [1789043819.679279148] [smoother_server]:   cusp at idx=8: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0718)
+[component_container_isolated-4] [WARN] [1789043819.699048965] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043819.719527711] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1789043827.820311560] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043827.411 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043835.835222831] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043835.429 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043835.835222785] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043835.429 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [ERROR] [1789043839.720797100] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1789043839.540325 but the latest data is at time 1789043839.535084, when looking up transform from frame [odom] to frame [map]
+[component_container_isolated-4] [ERROR] [1789043839.720863173] [controller_server]: Unable to transform robot pose into global plan's frame
+[component_container_isolated-4] [WARN] [1789043839.720893457] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043839.739051324] [behavior_server]: Running backup
+[component_container_isolated-4] [INFO] [1789043840.752094446] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043840.385 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043840.752094267] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043840.385 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043843.039258909] [behavior_server]: backup completed successfully
+[component_container_isolated-4] [WARN] [1789043843.069307521] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043843.069352715] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043843.069367531] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043843.089025069] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1789043844.069637012] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043844.069683044] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043844.069694793] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043844.088907558] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043844.089062935] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043844.089333677] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043845.632502943] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043845.294 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043849.089501376] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1789043849.119336935] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043849.119376963] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043849.119390886] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043849.139040802] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1789043850.069539897] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043850.069584463] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043850.069596176] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043850.089257886] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043850.089373380] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043850.089382127] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043850.089385981] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043850.118993036] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043850.119151593] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043850.119550641] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043853.852268549] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043853.511 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043855.119681736] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1789043855.149357457] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043855.149398230] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043855.149411129] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043855.168917430] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1789043856.069669001] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043856.069711618] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043856.069719524] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043856.089371699] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043856.089540803] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043856.089560685] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043856.089570797] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043856.119015401] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043856.119191977] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043856.119457544] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043856.855730455] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043856.517 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043859.831659305] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043859.339 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043861.119674470] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1789043861.149349694] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043861.149390418] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043861.149404030] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043861.168954259] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1789043862.069575296] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043862.069615269] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043862.069622845] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043862.089260347] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043862.089411659] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043862.089430147] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043862.089440124] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043862.118920855] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043862.119157473] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043862.119473406] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043864.991755445] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043864.650 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043864.991755405] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043864.650 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043867.119594184] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1789043867.149477918] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043867.149518593] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043867.149531482] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043867.168976826] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1789043868.069654506] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043868.069689011] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043868.069697146] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043868.089210115] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043868.089355273] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043868.089374970] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043868.089385023] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043868.118984153] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043868.119234778] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043868.119678141] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043873.119789402] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1789043873.149388376] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043873.149429583] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043873.149442318] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043873.168933528] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1789043874.069484602] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043874.069518525] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043874.069525508] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043874.089163451] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043874.089327382] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043874.089344953] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043874.089354642] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043874.119070792] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043874.119394242] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043874.119732858] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043879.119904866] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1789043879.149611266] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043879.149659359] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043879.149672916] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043879.168899775] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043879.277653888] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043878.878 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043879.277653967] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043878.878 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [WARN] [1789043880.069540790] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043880.069581695] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043880.069589311] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043880.089288356] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043880.089438571] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043880.089464458] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043880.089475967] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043880.118966649] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043880.119128611] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043880.119497744] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043883.346583882] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043882.987 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043885.119662176] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1789043885.149445123] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043885.149497848] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043885.149512182] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043885.168954297] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1789043886.069614901] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043886.069672277] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043886.069689763] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043886.089252261] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1789043886.089403730] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789043886.089422029] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789043886.089432099] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043886.119076789] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789043886.119415902] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789043886.119795853] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789043887.140821203] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043886.794 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043890.997317190] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043890.501 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043890.997317088] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043890.501 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043891.119986552] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1789043891.149234736] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043891.149277154] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043891.149292612] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789043891.168945071] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1789043892.069647446] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[component_container_isolated-4] [WARN] [1789043892.069696123] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.00, 0.01)
+[component_container_isolated-4] [WARN] [1789043892.069711764] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1789043892.098878059] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [ERROR] [1789043892.099223403] [bt_navigator]: Goal failed
+[component_container_isolated-4] [INFO] [1789043894.266864028] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043893.908 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043894.266864126] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043893.908 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043899.551135072] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043899.219 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043904.865997385] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043904.429 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043907.607757792] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043907.135 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043919.091926284] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043918.457 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043919.792002612] [amcl]: Message Filter dropping message: frame 'lidar' at time 1789043918.457 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043931.324322180] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043930.938 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043935.244508008] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043934.746 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043939.783311775] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043939.355 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043945.807058286] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043945.468 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043961.078661131] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043960.497 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043961.078661163] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043960.497 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043967.453315575] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043967.111 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043970.262012136] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043969.817 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043973.287387758] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043972.923 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043973.287387764] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043972.923 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043986.733663238] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043986.350 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-3] [INFO] [1789043990.803074913] [rviz2]: Setting goal pose: Frame:map, Position(2.25976, 0.013101, 0), Orientation(0, 0, 0.999995, 0.00303028) = Angle: 3.13553
+[component_container_isolated-4] [INFO] [1789043990.803430428] [bt_navigator]: Begin navigating from current location (-0.10, 0.01) to (2.26, 0.01)
+[component_container_isolated-4] [INFO] [1789043990.823853327] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043990.823916717] [smoother_server]: smooth(): path has 45 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043990.823936063] [smoother_server]:   cusp at idx=26: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0714)
+[component_container_isolated-4] [INFO] [1789043990.823951659] [smoother_server]:   cusp at idx=40: forward-entering, skipped (along=0.0089)
+[component_container_isolated-4] [INFO] [1789043990.863863667] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789043990.863915639] [smoother_server]: smooth(): path has 45 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789043990.863935019] [smoother_server]:   cusp at idx=26: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0714)
+[component_container_isolated-4] [INFO] [1789043990.863950123] [smoother_server]:   cusp at idx=40: forward-entering, skipped (along=0.0089)
+[component_container_isolated-4] [INFO] [1789043990.883872001] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789043990.885779972] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789043991.021918908] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043990.658 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789043997.491355536] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789043997.072 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044006.779513998] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044005.991 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [WARN] [1789044007.284645859] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789044008.063931430] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789044008.064002162] [smoother_server]: smooth(): path has 22 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789044008.064021983] [smoother_server]:   cusp at idx=9: forward-entering, skipped (along=0.0729)
+[component_container_isolated-4] [INFO] [1789044008.064034467] [smoother_server]:   cusp at idx=13: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0367)
+[component_container_isolated-4] [WARN] [1789044008.083781483] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789044008.083986347] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1789044009.001814598] [amcl]: Message Filter dropping message: frame 'lidar' at time 1789044007.694 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [ERROR] [1789044009.585250058] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1789044009.054330 but the latest data is at time 1789044008.994490, when looking up transform from frame [odom] to frame [map]
+[component_container_isolated-4] [ERROR] [1789044009.585317845] [controller_server]: Unable to transform robot pose into global plan's frame
+[component_container_isolated-4] [WARN] [1789044009.585346358] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789044009.603927064] [behavior_server]: Running backup
+[component_container_isolated-4] [INFO] [1789044012.804175129] [behavior_server]: backup completed successfully
+[component_container_isolated-4] [INFO] [1789044012.853923284] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789044012.853984960] [smoother_server]: smooth(): path has 21 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789044012.854001749] [smoother_server]:   cusp at idx=5: forward-entering, skipped (along=0.0731)
+[component_container_isolated-4] [INFO] [1789044012.854013858] [smoother_server]:   cusp at idx=11: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0733)
+[component_container_isolated-4] [INFO] [1789044012.884132601] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789044012.886796417] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789044016.943942333] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789044016.944000130] [smoother_server]: smooth(): path has 17 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789044016.944016467] [smoother_server]:   cusp at idx=2: forward-entering, skipped (along=0.0740)
+[component_container_isolated-4] [INFO] [1789044016.944027307] [smoother_server]:   cusp at idx=6: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0187)
+[component_container_isolated-4] [WARN] [1789044016.963787291] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789044016.984326855] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1789044022.846484644] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044022.359 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044022.846484628] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044022.359 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044033.565325972] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044033.182 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044038.456906422] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044038.093 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-3] [INFO] [1789044040.482267399] [rviz2]: Message Filter dropping message: frame 'odom' at time 1789044039.469 for reason 'discarding message because the queue is full'
+[component_container_isolated-4] [INFO] [1789044042.547662037] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044041.701 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044042.794178536] [amcl]: Message Filter dropping message: frame 'lidar' at time 1789044041.701 for reason 'discarding message because the queue is full'
+[component_container_isolated-4] [ERROR] [1789044042.884390471] [controller_server]: Failed to make progress
+[component_container_isolated-4] [WARN] [1789044042.884469295] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789044042.903675690] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789044042.903860221] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789044042.904140878] [behavior_server]: Running wait
+[rviz2-3] [INFO] [1789044042.965614030] [rviz2]: Message Filter dropping message: frame 'lidar' at time 1789044041.701 for reason 'discarding message because the queue is full'
+[component_container_isolated-4] [INFO] [1789044047.443336932] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044047.112 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044047.443336885] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044047.112 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044047.904380834] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789044047.953932836] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789044047.953989222] [smoother_server]: smooth(): path has 17 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789044047.954005192] [smoother_server]:   cusp at idx=1: forward-entering, skipped (along=0.0087)
+[component_container_isolated-4] [INFO] [1789044047.954016460] [smoother_server]:   cusp at idx=6: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0480)
+[component_container_isolated-4] [INFO] [1789044047.974080674] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789044047.977314130] [controller_server]: Optimizer reset
+[component_container_isolated-4] [WARN] [1789044049.881042861] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789044061.199124181] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044060.840 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044065.518649380] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044065.148 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044065.518649301] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044065.148 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044069.901499319] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044069.056 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044070.601915232] [amcl]: Message Filter dropping message: frame 'lidar' at time 1789044069.157 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-3] [INFO] [1789044071.921384784] [rviz2]: Message Filter dropping message: frame 'lidar' at time 1789044069.157 for reason 'discarding message because the queue is full'
+[component_container_isolated-4] [ERROR] [1789044072.325453790] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1789044070.117875 but the latest data is at time 1789044070.056428, when looking up transform from frame [odom] to frame [map]
+[component_container_isolated-4] [ERROR] [1789044072.325539557] [controller_server]: Unable to transform robot pose into global plan's frame
+[component_container_isolated-4] [WARN] [1789044072.325572597] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789044072.343966033] [behavior_server]: Running backup
+[component_container_isolated-4] [INFO] [1789044072.411355734] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044070.860 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044076.214573198] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044075.871 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044076.444298397] [behavior_server]: backup completed successfully
+[component_container_isolated-4] [INFO] [1789044076.493879136] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789044076.493934241] [smoother_server]: smooth(): path has 16 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789044076.493950932] [smoother_server]:   cusp at idx=8: REVERSE-entering, extending corner by 0.150 (curve-continuing) then straightening (along=-0.0737)
+[component_container_isolated-4] [INFO] [1789044076.514046066] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789044076.517210494] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789044080.905558952] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044080.480 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [ERROR] [1789044084.765198223] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1789044084.407461 but the latest data is at time 1789044084.385939, when looking up transform from frame [odom] to frame [map]
+[component_container_isolated-4] [ERROR] [1789044084.765271692] [controller_server]: Unable to transform robot pose into global plan's frame
+[component_container_isolated-4] [WARN] [1789044084.765300565] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789044084.783797095] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789044084.784024798] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789044084.784404896] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789044088.874402572] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044088.496 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044089.784568511] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789044089.833877289] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789044089.833928153] [smoother_server]: smooth(): path has 8 points, 1 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789044089.833937679] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.045m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0746)
+[component_container_isolated-4] [INFO] [1789044089.854026614] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789044089.855975234] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789044093.996785754] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044093.607 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044093.996785758] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044093.607 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044096.547377543] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044096.213 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [WARN] [1789044101.531758721] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1789044102.583716392] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044102.125 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044108.802525925] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044108.238 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044114.117307595] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044113.749 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [WARN] [1789044119.811988291] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [ERROR] [1789044119.913877290] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 1789044119.721926 but the latest data is at time 1789044119.658841, when looking up transform from frame [odom] to frame [map]
+[component_container_isolated-4] [ERROR] [1789044119.913973468] [controller_server]: Unable to transform robot pose into global plan's frame
+[component_container_isolated-4] [WARN] [1789044119.914025925] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789044119.933843042] [behavior_server]: Running backup
+[component_container_isolated-4] [INFO] [1789044122.861393062] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044122.467 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [WARN] [1789044129.933996057] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1789044129.934035904] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1789044129.934041500] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1789044129.953743316] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1789044129.954115106] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [INFO] [1789044129.954477784] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1789044133.618547757] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044132.793 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044133.618547719] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044132.793 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-4] [INFO] [1789044134.954613289] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1789044135.003881721] [smoother_server]: Received a path to smooth.
+[component_container_isolated-4] [INFO] [1789044135.003942519] [smoother_server]: smooth(): path has 10 points, 2 cusp(s) detected
+[component_container_isolated-4] [INFO] [1789044135.003960382] [smoother_server]:   cusp at idx=1: REVERSE-entering but only 0.072m ahead (< 0.300m) - robot already at/past it, skipped (along=-0.0002)
+[component_container_isolated-4] [INFO] [1789044135.003973040] [smoother_server]:   cusp at idx=8: forward-entering, skipped (along=0.0718)
+[component_container_isolated-4] [INFO] [1789044135.024112913] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [INFO] [1789044135.026988385] [controller_server]: Optimizer reset
+[component_container_isolated-4] [INFO] [1789044138.191993189] [controller_server]: Reached the goal!
+[component_container_isolated-4] [INFO] [1789044138.223606722] [bt_navigator]: Goal succeeded
+[component_container_isolated-4] [INFO] [1789044138.735756802] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar' at time 1789044138.204 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [robot_state_publisher-1]: process has died [pid 5411, exit code -9, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_r5ij5cd3'].
+[ERROR] [joint_state_publisher-2]: process has died [pid 5413, exit code -9, cmd '/opt/ros/humble/lib/joint_state_publisher/joint_state_publisher --ros-args'].

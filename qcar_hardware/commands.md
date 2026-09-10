@@ -54,7 +54,7 @@ redo it) and use in place of `0.50` below.
 source /opt/ros/humble/setup.bash
 source ~/humble_ws/install/setup.bash
 export ROS_DOMAIN_ID=77
-ros2 run qcar_updated qcar_relay_node.py --ros-args -p qcar_ip:=192.168.123.14 -p qcar_clock_offset:=0.50
+ros2 run qcar_updated qcar_relay_node.py --ros-args -p qcar_ip:=192.168.123.14 -p qcar_clock_offset:=0.19
 ```
 
 ## Terminal 4 (dev PC) - SLAM (real hardware path, no Gazebo)

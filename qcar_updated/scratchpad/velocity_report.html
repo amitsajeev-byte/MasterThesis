@@ -1,0 +1,840 @@
+<title>Goal 1 Run Report</title>
+<style>
+:root{
+  --paper:#F4F6F8; --surface:#FFFFFF; --surface-2:#EBEEF1;
+  --ink:#1B2430; --muted:#5B6472; --faint:#8A93A0;
+  --grid:#E1E5EA; --axis:#C7CDD5;
+  --commanded:#2B6CB8; --actual:#C2662A; --success:#2F855A;
+  --border:#DEE2E7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10151C; --surface:#171E27; --surface-2:#1E2630;
+    --ink:#E7EAEE; --muted:#93A0AF; --faint:#69737F;
+    --grid:#2A323D; --axis:#3A4450;
+    --commanded:#6AA9E0; --actual:#E08A4E; --success:#4CAF7D;
+    --border:#2A323D;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10151C; --surface:#171E27; --surface-2:#1E2630;
+  --ink:#E7EAEE; --muted:#93A0AF; --faint:#69737F;
+  --grid:#2A323D; --axis:#3A4450;
+  --commanded:#6AA9E0; --actual:#E08A4E; --success:#4CAF7D;
+  --border:#2A323D;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper); color:var(--ink); margin:0;
+  font-family:'Archivo',system-ui,sans-serif;
+}
+.mono{ font-family:'IBM Plex Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+.wrap{ max-width:900px; margin:0 auto; padding:32px 20px 48px; }
+header{ margin-bottom:20px; }
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--muted); margin:0 0 8px;
+}
+h1{ font-size:26px; font-weight:700; margin:0 0 6px; text-wrap:balance; letter-spacing:-.01em; }
+.subtitle{ font-size:14px; color:var(--muted); margin:0; line-height:1.5; }
+.subtitle b{ color:var(--ink); font-weight:600; }
+
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  padding:20px 20px 12px; margin-top:20px;
+}
+.card-title{ font-size:13px; font-weight:600; color:var(--ink); margin:0 0 2px; }
+.card-sub{ font-size:12px; color:var(--muted); margin:0 0 14px; }
+
+.legend{ display:flex; gap:18px; margin:2px 0 10px; flex-wrap:wrap; }
+.legend-item{ display:flex; align-items:center; gap:7px; font-size:12px; color:var(--muted); }
+.swatch{ width:16px; height:3px; border-radius:2px; flex:none; }
+.swatch.dash{ background-image:linear-gradient(90deg, currentColor 60%, transparent 0%); background-size:6px 3px; height:3px; }
+
+.chart-scroll{ overflow-x:auto; }
+svg{ display:block; overflow:visible; }
+.gridline{ stroke:var(--grid); stroke-width:1; }
+.axis-line{ stroke:var(--axis); stroke-width:1; }
+.axis-label{ fill:var(--muted); font-size:10.5px; font-family:'IBM Plex Mono',monospace; }
+.axis-title{ fill:var(--muted); font-size:11px; font-family:'IBM Plex Mono',monospace; letter-spacing:.04em; }
+.line-commanded{ fill:none; stroke:var(--commanded); stroke-width:2; stroke-dasharray:5 3; stroke-linejoin:round; }
+.line-actual{ fill:none; stroke:var(--actual); stroke-width:2.25; stroke-linejoin:round; stroke-linecap:round; }
+.event-line{ stroke:var(--faint); stroke-width:1; stroke-dasharray:2 3; }
+.event-label{ fill:var(--faint); font-size:9.5px; font-family:'IBM Plex Mono',monospace; }
+
+.hover-line{ stroke:var(--ink); stroke-width:1; opacity:0; pointer-events:none; }
+.hover-dot{ opacity:0; pointer-events:none; }
+.hit-area{ fill:transparent; cursor:crosshair; }
+.tooltip{
+  position:absolute; pointer-events:none; opacity:0; transition:opacity .08s;
+  background:var(--ink); color:var(--paper); font-family:'IBM Plex Mono',monospace;
+  font-size:11px; padding:7px 10px; border-radius:6px; line-height:1.6; white-space:nowrap;
+  transform:translate(-50%,-100%); margin-top:-10px;
+}
+.tooltip .row{ display:flex; gap:8px; justify-content:space-between; }
+.tooltip .k{ opacity:.65; }
+
+.stats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:1px;
+  background:var(--border); border:1px solid var(--border); border-radius:10px;
+  overflow:hidden; margin-top:20px;
+}
+.stat{ background:var(--surface); padding:14px 16px; }
+.stat-label{ font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:0 0 6px; font-family:'IBM Plex Mono',monospace; }
+.stat-value{ font-size:20px; font-weight:700; font-family:'IBM Plex Mono',monospace; letter-spacing:-.01em; }
+.stat-unit{ font-size:12px; color:var(--muted); font-weight:500; margin-left:2px; }
+
+.meta-row{ display:flex; gap:24px; flex-wrap:wrap; margin-top:18px; font-size:12.5px; color:var(--muted); }
+.meta-row .k{ color:var(--faint); font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:3px;}
+.meta-row .v{ color:var(--ink); font-family:'IBM Plex Mono',monospace; font-weight:600; }
+
+.pose-table{ display:flex; flex-direction:column; }
+.pose-row{
+  display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr;
+  padding:9px 0; border-bottom:1px solid var(--border);
+  font-family:'IBM Plex Mono',monospace; font-size:13px;
+}
+.pose-row:last-child{ border-bottom:none; }
+.pose-row.pose-head{ font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; padding-bottom:8px; }
+.pose-row.pose-error{ color:var(--actual); font-weight:600; }
+.pose-k{ font-family:'Archivo',sans-serif; font-weight:600; color:var(--ink); font-size:13px; }
+.pose-row.pose-head .pose-k{ font-family:'IBM Plex Mono',monospace; font-weight:400; color:var(--muted); }
+
+.error-summary{ display:flex; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-top:14px; }
+.error-chip{ background:var(--surface); padding:12px 16px; flex:1; }
+.chip-note{ font-size:11px; color:var(--muted); margin:4px 0 0; line-height:1.4; }
+
+footer{ margin-top:28px; font-size:11.5px; color:var(--faint); line-height:1.6; }
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">qcar_updated &middot; hardware run &middot; 2026-09-07</p>
+    <h1>Goal 1 &mdash; Straight 2m Approach</h1>
+    <p class="subtitle">Full run report for a single <b>navigate_to_pose</b> goal on real QCar hardware: given goal vs. final pose, path planned, and commanded-vs-actual velocity over time. Goal accepted at <b>epoch 1788779882.264</b>, <b>Reached the goal!</b> at <b>1788779890.735</b> &mdash; a clean single-pass run with zero stall-guard triggers and zero recoveries.</p>
+  </header>
+
+  <div class="card">
+    <p class="card-title">Given goal vs. final pose</p>
+    <p class="card-sub">Map frame &middot; AMCL-estimated final pose, epoch 1788779890.652</p>
+    <div class="pose-table">
+      <div class="pose-row pose-head">
+        <span></span><span>x (m)</span><span>y (m)</span><span>yaw</span>
+      </div>
+      <div class="pose-row">
+        <span class="pose-k">Given goal</span><span>1.978</span><span>0.003</span><span>0.0&deg;</span>
+      </div>
+      <div class="pose-row">
+        <span class="pose-k">Final pose</span><span>1.765</span><span>-0.013</span><span>not captured</span>
+      </div>
+      <div class="pose-row pose-error">
+        <span class="pose-k">Error</span><span>-0.213</span><span>-0.016</span><span>&mdash;</span>
+      </div>
+    </div>
+    <div class="error-summary">
+      <div class="error-chip"><span class="stat-label">Position error</span><div class="stat-value">0.214<span class="stat-unit">m</span></div><p class="chip-note">outside the 0.12m <span class="mono">xy_goal_tolerance</span> - mostly an x-axis undershoot</p></div>
+      <div class="error-chip"><span class="stat-label">Yaw error</span><div class="stat-value">&mdash;</div><p class="chip-note">final orientation quaternion wasn't captured for this run</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Path planned</p>
+    <p class="card-sub">SmacPlannerHybrid (Reeds-Shepp) &rarr; smoothed by the cusp-straightener smoother</p>
+    <div class="meta-row" style="margin-top:0">
+      <div><span class="k">Waypoints</span><span class="v">29 points</span></div>
+      <div><span class="k">Cusps</span><span class="v">0 (no reversal)</span></div>
+      <div><span class="k">Path length</span><span class="v">1.874 m</span></div>
+      <div><span class="k">Straight-line displacement</span><span class="v">1.871 m</span></div>
+      <div><span class="k">Curvature ratio</span><span class="v">1.00&times;</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Linear velocity vs. time</p>
+    <p class="card-sub">Dashed blue &mdash; MPPI-commanded /cmd_vel &middot; Solid amber &mdash; actual encoder-derived speed (/odom)</p>
+    <div class="legend">
+      <div class="legend-item"><span class="swatch" style="background:var(--commanded); background-image:repeating-linear-gradient(90deg, var(--commanded) 0 5px, transparent 5px 8px); background-color:transparent;"></span>Commanded (/cmd_vel)</div>
+      <div class="legend-item"><span class="swatch" style="background:var(--actual)"></span>Actual (/odom encoder)</div>
+    </div>
+    <div class="chart-scroll">
+      <svg id="chart" viewBox="0 0 860 340" width="860" height="340" role="img" aria-label="Velocity vs time chart"></svg>
+    </div>
+    <div id="tooltip" class="tooltip"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><p class="stat-label">Duration</p><div class="stat-value">8.47<span class="stat-unit">s</span></div></div>
+    <div class="stat"><p class="stat-label">Distance traveled</p><div class="stat-value">1.874<span class="stat-unit">m</span></div></div>
+    <div class="stat"><p class="stat-label">Peak speed</p><div class="stat-value">0.310<span class="stat-unit">m/s</span></div></div>
+    <div class="stat"><p class="stat-label">Mean speed (moving)</p><div class="stat-value">0.228<span class="stat-unit">m/s</span></div></div>
+  </div>
+
+  <div class="meta-row">
+    <div><span class="k">Controller</span><span class="v">MPPI (FollowPath)</span></div>
+    <div><span class="k">Speed cap</span><span class="v">0.300 m/s</span></div>
+    <div><span class="k">Goal accepted</span><span class="v">epoch 1788779882.264</span></div>
+    <div><span class="k">Reached the goal!</span><span class="v">epoch 1788779890.735</span></div>
+    <div><span class="k">Recoveries</span><span class="v">0</span></div>
+  </div>
+
+  <footer>Data logged directly from <span class="mono">/cmd_vel</span> and <span class="mono">/odom</span> on the dev PC during the run (50Hz odometry, ~40Hz cmd_vel). Commanded velocity is MPPI's output prior to the QCar bridge's onboard throttle rate-limiter; actual velocity is wheel-encoder-derived dead reckoning, not ground truth.</footer>
+</div>
+
+<script>
+const cmdRaw = `0.128,0.0702
+0.177,0.1452
+0.227,0.2202
+0.277,0.2952
+0.327,0.3000
+0.381,0.3000
+0.427,0.3000
+0.477,0.3000
+0.527,0.2994
+0.577,0.2995
+0.627,0.2998
+0.677,0.2999
+0.728,0.3000
+0.777,0.3000
+0.827,0.3000
+0.878,0.3000
+0.927,0.3000
+0.977,0.3000
+1.028,0.3000
+1.077,0.3000
+1.127,0.3000
+1.178,0.3000
+1.228,0.3000
+1.277,0.3000
+1.328,0.3000
+1.377,0.3000
+1.427,0.3000
+1.480,0.3000
+1.527,0.3000
+1.577,0.3000
+1.627,0.3000
+1.677,0.3000
+1.727,0.3000
+1.777,0.3000
+1.827,0.3000
+1.878,0.3000
+1.927,0.3000
+1.977,0.3000
+2.027,0.3000
+2.077,0.3000
+2.127,0.3000
+2.177,0.3000
+2.228,0.3000
+2.277,0.3000
+2.327,0.3000
+2.377,0.3000
+2.430,0.3000
+2.478,0.3000
+2.529,0.3000
+2.577,0.3000
+2.630,0.3000
+2.678,0.3000
+2.727,0.3000
+2.777,0.3000
+2.827,0.3000
+2.877,0.3000
+2.929,0.3000
+2.977,0.3000
+3.027,0.3000
+3.077,0.3000
+3.127,0.3000
+3.177,0.3000
+3.227,0.3000
+3.278,0.3000
+3.328,0.3000
+3.377,0.3000
+3.427,0.3000
+3.477,0.3000
+3.527,0.3000
+3.578,0.3000
+3.628,0.3000
+3.678,0.3000
+3.727,0.3000
+3.778,0.3000
+3.827,0.3000
+3.879,0.3000
+3.927,0.3000
+3.977,0.3000
+4.028,0.3000
+4.077,0.3000
+4.127,0.3000
+4.177,0.3000
+4.227,0.3000
+4.277,0.3000
+4.327,0.3000
+4.377,0.3000
+4.427,0.3000
+4.477,0.3000
+4.527,0.3000
+4.577,0.3000
+4.628,0.3000
+4.678,0.3000
+4.728,0.3000
+4.778,0.3000
+4.828,0.3000
+4.877,0.3000
+4.927,0.3000
+4.977,0.3000
+5.027,0.3000
+5.077,0.3000
+5.129,0.3000
+5.177,0.3000
+5.227,0.3000
+5.278,0.3000
+5.327,0.3000
+5.378,0.3000
+5.427,0.2965
+5.477,0.2992
+5.527,0.2995
+5.578,0.3000
+5.627,0.2938
+5.677,0.2996
+5.729,0.2993
+5.777,0.2993
+5.827,0.2993
+5.878,0.2996
+5.927,0.3000
+5.977,0.3000
+6.028,0.3000
+6.077,0.3000
+6.129,0.2904
+6.179,0.2606
+6.231,0.2755
+6.277,0.2905
+6.328,0.2948
+6.377,0.2728
+6.429,0.2665
+6.477,0.2461
+6.527,0.2566
+6.577,0.2412
+6.627,0.2310
+6.677,0.2337
+6.727,0.2453
+6.778,0.2583
+6.827,0.2602
+6.877,0.2695
+6.928,0.2406
+6.979,0.2239
+7.027,0.2205
+7.078,0.2161
+7.128,0.1898
+7.177,0.1948
+7.227,0.2007
+7.277,0.2048
+7.328,0.2209
+7.377,0.2041
+7.427,0.2102
+7.477,0.1985
+7.527,0.1924
+7.577,0.1812
+7.627,0.1833
+7.677,0.2084
+7.728,0.2156
+7.779,0.2194
+7.827,0.2280
+7.879,0.2068
+7.928,0.2074
+7.977,0.2032
+8.028,0.1977
+8.077,0.1810
+8.130,0.1717
+8.177,0.1629
+8.228,0.1549
+8.277,0.1619
+8.327,0.1777
+8.377,0.1697
+8.427,0.1843
+8.477,0.1093
+8.530,0.0343
+8.577,0.0000
+8.629,0.0000
+8.677,0.0000
+8.727,0.0000
+8.777,0.0000
+8.827,0.0000
+8.878,0.0000
+8.927,0.0000
+8.977,0.0000
+9.027,0.0000`;
+const actRaw = `0.001,0.0000
+0.024,0.0000
+0.051,0.0000
+0.065,0.0000
+0.092,0.0000
+0.117,0.0000
+0.133,0.0000
+0.181,0.0022
+0.182,0.0191
+0.209,0.0603
+0.230,0.0703
+0.278,0.0612
+0.279,0.0013
+0.306,0.0012
+0.330,0.0179
+0.374,0.0452
+0.376,0.0249
+0.410,0.0297
+0.433,0.0489
+0.479,0.0446
+0.480,0.0519
+0.510,0.0628
+0.530,0.0714
+0.576,0.0777
+0.577,0.0700
+0.609,0.1015
+0.638,0.0798
+0.685,0.1039
+0.686,0.0860
+0.731,0.1225
+0.732,0.1063
+0.753,0.1295
+0.780,0.1169
+0.825,0.1359
+0.827,0.1239
+0.854,0.1507
+0.884,0.1296
+0.930,0.1616
+0.931,0.1553
+0.953,0.1555
+0.986,0.1798
+1.032,0.1689
+1.033,0.1926
+1.060,0.1732
+1.087,0.1915
+1.131,0.1873
+1.132,0.1997
+1.153,0.1958
+1.181,0.1939
+1.228,0.2076
+1.229,0.2008
+1.255,0.2120
+1.284,0.2038
+1.330,0.2228
+1.333,0.2254
+1.352,0.2129
+1.379,0.2376
+1.426,0.2308
+1.431,0.2338
+1.455,0.2285
+1.487,0.2481
+1.537,0.2379
+1.537,0.2368
+1.555,0.2396
+1.581,0.2532
+1.627,0.2367
+1.629,0.2518
+1.673,0.2541
+1.679,0.2580
+1.704,0.2532
+1.730,0.2608
+1.773,0.2572
+1.775,0.2676
+1.811,0.2641
+1.830,0.2568
+1.878,0.2670
+1.881,0.2800
+1.912,0.2639
+1.932,0.2699
+1.979,0.2805
+1.979,0.2735
+2.007,0.2737
+2.030,0.2835
+2.073,0.2712
+2.075,0.2854
+2.107,0.2915
+2.130,0.2773
+2.174,0.2921
+2.176,0.2892
+2.212,0.2876
+2.232,0.2938
+2.275,0.2879
+2.276,0.2888
+2.308,0.3008
+2.333,0.2771
+2.374,0.2932
+2.376,0.3026
+2.409,0.2874
+2.438,0.2963
+2.485,0.2876
+2.485,0.3037
+2.531,0.2901
+2.531,0.2901
+2.558,0.2912
+2.581,0.3020
+2.629,0.2868
+2.634,0.2972
+2.684,0.2904
+2.684,0.2835
+2.707,0.2956
+2.731,0.2820
+2.774,0.2864
+2.780,0.2931
+2.809,0.2876
+2.831,0.2918
+2.874,0.2958
+2.875,0.2939
+2.908,0.3008
+2.934,0.2959
+2.980,0.2940
+2.982,0.3104
+3.014,0.2896
+3.033,0.3009
+3.078,0.3005
+3.080,0.2995
+3.126,0.3059
+3.127,0.2998
+3.153,0.2986
+3.185,0.3018
+3.231,0.2978
+3.232,0.3001
+3.255,0.3001
+3.283,0.3036
+3.328,0.2981
+3.332,0.2947
+3.354,0.2967
+3.381,0.3051
+3.426,0.2778
+3.427,0.2942
+3.452,0.2858
+3.486,0.2845
+3.530,0.2906
+3.532,0.2844
+3.556,0.2870
+3.577,0.2891
+3.611,0.2887
+3.633,0.2845
+3.681,0.2877
+3.682,0.2738
+3.707,0.2922
+3.731,0.2819
+3.776,0.2767
+3.778,0.2878
+3.805,0.2854
+3.831,0.2835
+3.874,0.2877
+3.881,0.2899
+3.909,0.2809
+3.934,0.2822
+3.973,0.2756
+3.977,0.2942
+4.008,0.2802
+4.030,0.2753
+4.073,0.2872
+4.076,0.2804
+4.113,0.2811
+4.130,0.2732
+4.171,0.2768
+4.178,0.2684
+4.210,0.2748
+4.232,0.2697
+4.275,0.2686
+4.278,0.2772
+4.311,0.2683
+4.330,0.2756
+4.372,0.2655
+4.381,0.2704
+4.406,0.2676
+4.437,0.2692
+4.479,0.2580
+4.484,0.2630
+4.530,0.2700
+4.531,0.2540
+4.561,0.2704
+4.584,0.2619
+4.629,0.2640
+4.630,0.2592
+4.674,0.2646
+4.677,0.2571
+4.703,0.2594
+4.734,0.2586
+4.776,0.2520
+4.782,0.2763
+4.827,0.2523
+4.833,0.2653
+4.874,0.2535
+4.876,0.2680
+4.903,0.2532
+4.934,0.2603
+4.978,0.2597
+4.980,0.2494
+5.029,0.2607
+5.030,0.2526
+5.054,0.2660
+5.085,0.2559
+5.131,0.2662
+5.133,0.2564
+5.157,0.2675
+5.178,0.2566
+5.211,0.2657
+5.230,0.2540
+5.271,0.2618
+5.275,0.2595
+5.309,0.2511
+5.330,0.2633
+5.371,0.2639
+5.378,0.2589
+5.407,0.2578
+5.432,0.2634
+5.477,0.2535
+5.478,0.2577
+5.508,0.2609
+5.532,0.2495
+5.579,0.2567
+5.580,0.2547
+5.608,0.2584
+5.630,0.2523
+5.672,0.2588
+5.676,0.2480
+5.707,0.2568
+5.735,0.2564
+5.778,0.2443
+5.781,0.2583
+5.832,0.2524
+5.833,0.2478
+5.860,0.2522
+5.879,0.2592
+5.908,0.2530
+5.930,0.2586
+5.976,0.2557
+5.978,0.2590
+6.007,0.2629
+6.030,0.2509
+6.074,0.2633
+6.076,0.2532
+6.111,0.2620
+6.132,0.2492
+6.178,0.2561
+6.180,0.2651
+6.211,0.2537
+6.232,0.2550
+6.259,0.2526
+6.281,0.2585
+6.329,0.2419
+6.329,0.2549
+6.360,0.2456
+6.376,0.2480
+6.407,0.2450
+6.436,0.2434
+6.481,0.2375
+6.482,0.2408
+6.530,0.2432
+6.531,0.2290
+6.560,0.2371
+6.579,0.2244
+6.611,0.2381
+6.630,0.2138
+6.672,0.2342
+6.676,0.2214
+6.708,0.2276
+6.730,0.2101
+6.775,0.2266
+6.779,0.2229
+6.807,0.2110
+6.830,0.2147
+6.877,0.2023
+6.878,0.2126
+6.907,0.2055
+6.931,0.2044
+6.975,0.2133
+6.977,0.1931
+7.012,0.2086
+7.030,0.1945
+7.074,0.2114
+7.076,0.1935
+7.107,0.2008
+7.130,0.1929
+7.172,0.2025
+7.176,0.1881
+7.207,0.1943
+7.236,0.1895
+7.273,0.1899
+7.276,0.1880
+7.310,0.1702
+7.332,0.1930
+7.377,0.1719
+7.378,0.1839
+7.409,0.1758
+7.430,0.1750
+7.474,0.1721
+7.479,0.1764
+7.508,0.1712
+7.530,0.1576
+7.574,0.1722
+7.576,0.1552
+7.607,0.1697
+7.630,0.1494
+7.676,0.1537
+7.676,0.1596
+7.708,0.1489
+7.730,0.1546
+7.778,0.1450
+7.781,0.1515
+7.826,0.1471
+7.828,0.1560
+7.871,0.1478
+7.877,0.1509
+7.905,0.1457
+7.931,0.1433
+7.976,0.1391
+7.978,0.1470
+8.008,0.1424
+8.030,0.1298
+8.075,0.1494
+8.076,0.1273
+8.112,0.1456
+8.136,0.1367
+8.179,0.1278
+8.184,0.1397
+8.206,0.1207
+8.230,0.1428
+8.273,0.1110
+8.278,0.1429
+8.309,0.1215
+8.331,0.1260
+8.375,0.1230
+8.375,0.1190
+8.407,0.1302
+8.430,0.1164
+8.476,0.1320
+8.477,0.1149
+8.509,0.1259
+8.534,0.1057
+8.577,0.1211
+8.580,0.0756
+8.629,0.1079
+8.631,0.1011
+8.675,0.0210
+8.678,0.0336
+8.706,0.0462
+8.734,0.0006
+8.777,0.0000
+8.778,-0.0006
+8.807,-0.0020
+8.830,0.0000
+8.876,0.0000
+8.878,0.0000
+8.909,0.0000
+8.930,-0.0003
+8.974,0.0003
+8.977,0.0000
+9.009,0.0000
+9.032,0.0000`;
+
+function parse(raw){
+  return raw.trim().split('\n').map(l => {
+    const [t, v] = l.split(',').map(Number);
+    return {t, v};
+  });
+}
+const cmd = parse(cmdRaw);
+const act = parse(actRaw);
+
+const svg = document.getElementById('chart');
+const NS = 'http://www.w3.org/2000/svg';
+const W = 860, H = 340;
+const M = {top: 16, right: 20, bottom: 34, left: 46};
+const plotW = W - M.left - M.right;
+const plotH = H - M.top - M.bottom;
+
+const tMax = 9.1;
+const vMax = 0.34;
+function x(t){ return M.left + (t/tMax)*plotW; }
+function y(v){ return M.top + plotH - (v/vMax)*plotH; }
+
+function el(tag, attrs){
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+
+// gridlines + axis
+for (let v = 0; v <= vMax; v += 0.05){
+  if (v > vMax - 0.001) continue;
+  svg.appendChild(el('line', {x1:M.left, x2:W-M.right, y1:y(v), y2:y(v), class:'gridline'}));
+  const lbl = el('text', {x:M.left-8, y:y(v)+3.5, class:'axis-label', 'text-anchor':'end'});
+  lbl.textContent = v.toFixed(2);
+  svg.appendChild(lbl);
+}
+for (let t = 0; t <= tMax; t += 1){
+  const lbl = el('text', {x:x(t), y:H-M.bottom+18, class:'axis-label', 'text-anchor':'middle'});
+  lbl.textContent = t.toFixed(0)+'s';
+  svg.appendChild(lbl);
+  svg.appendChild(el('line', {x1:x(t), x2:x(t), y1:M.top, y2:H-M.bottom, class:'gridline'}));
+}
+svg.appendChild(el('line', {x1:M.left, x2:M.left, y1:M.top, y2:H-M.bottom, class:'axis-line'}));
+svg.appendChild(el('line', {x1:M.left, x2:W-M.right, y1:H-M.bottom, y2:H-M.bottom, class:'axis-line'}));
+
+const axTitle = el('text', {x:M.left, y:M.top-4, class:'axis-title'});
+axTitle.textContent = 'm/s';
+svg.appendChild(axTitle);
+
+// speed cap reference line
+svg.appendChild(el('line', {x1:M.left, x2:W-M.right, y1:y(0.3), y2:y(0.3), class:'event-line'}));
+const capLbl = el('text', {x:W-M.right-2, y:y(0.3)-5, class:'event-label', 'text-anchor':'end'});
+capLbl.textContent = 'desired_linear_vel cap (0.30 m/s)';
+svg.appendChild(capLbl);
+
+
+// goal-reached marker
+const goalT = 8.471;
+svg.appendChild(el('line', {x1:x(goalT), x2:x(goalT), y1:M.top, y2:H-M.bottom, class:'event-line', stroke:'var(--success)'}));
+const goalLbl = el('text', {x:x(goalT)+5, y:M.top+11, class:'event-label', fill:'var(--success)'});
+goalLbl.textContent = 'Reached the goal! (8.47s)';
+svg.appendChild(goalLbl);
+
+function pathFor(data){
+  return data.map((p,i) => (i===0?'M':'L') + x(p.t).toFixed(2) + ',' + y(Math.max(0,p.v)).toFixed(2)).join(' ');
+}
+svg.appendChild(el('path', {d: pathFor(cmd), class:'line-commanded'}));
+svg.appendChild(el('path', {d: pathFor(act), class:'line-actual'}));
+
+// hover interaction
+const hoverLine = el('line', {y1:M.top, y2:H-M.bottom, class:'hover-line'});
+svg.appendChild(hoverLine);
+const dotCmd = el('circle', {r:3.5, fill:'var(--commanded)', class:'hover-dot'});
+const dotAct = el('circle', {r:3.5, fill:'var(--actual)', class:'hover-dot'});
+svg.appendChild(dotCmd); svg.appendChild(dotAct);
+
+const hitArea = el('rect', {x:M.left, y:M.top, width:plotW, height:plotH, class:'hit-area'});
+svg.appendChild(hitArea);
+
+const tooltip = document.getElementById('tooltip');
+const wrap = document.querySelector('.chart-scroll');
+
+function nearest(data, t){
+  let lo=0, hi=data.length-1;
+  while(lo<hi){
+    const mid=(lo+hi)>>1;
+    if (data[mid].t < t) lo = mid+1; else hi = mid;
+  }
+  return data[lo] || data[data.length-1];
+}
+
+hitArea.addEventListener('mousemove', (e) => {
+  const rect = svg.getBoundingClientRect();
+  const scale = W / rect.width;
+  const mx = (e.clientX - rect.left) * scale;
+  const t = Math.max(0, Math.min(tMax, ((mx - M.left)/plotW) * tMax));
+  const c = nearest(cmd, t), a = nearest(act, t);
+  hoverLine.setAttribute('x1', x(t)); hoverLine.setAttribute('x2', x(t));
+  hoverLine.style.opacity = 1;
+  dotCmd.setAttribute('cx', x(c.t)); dotCmd.setAttribute('cy', y(Math.max(0,c.v))); dotCmd.style.opacity = 1;
+  dotAct.setAttribute('cx', x(a.t)); dotAct.setAttribute('cy', y(Math.max(0,a.v))); dotAct.style.opacity = 1;
+  tooltip.style.opacity = 1;
+  tooltip.innerHTML = '<div class="row"><span class="k">t</span><span>'+t.toFixed(2)+'s</span></div>'+
+    '<div class="row"><span class="k" style="color:var(--commanded)">cmd</span><span>'+c.v.toFixed(3)+' m/s</span></div>'+
+    '<div class="row"><span class="k" style="color:var(--actual)">act</span><span>'+a.v.toFixed(3)+' m/s</span></div>';
+  const wrapRect = wrap.getBoundingClientRect();
+  tooltip.style.left = (e.clientX - wrapRect.left) + 'px';
+  tooltip.style.top = (e.clientY - wrapRect.top) + 'px';
+});
+hitArea.addEventListener('mouseleave', () => {
+  hoverLine.style.opacity = 0; dotCmd.style.opacity = 0; dotAct.style.opacity = 0; tooltip.style.opacity = 0;
+});
+</script>
